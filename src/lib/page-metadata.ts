@@ -4,6 +4,11 @@ import { site } from "./site";
 // Search snippets are separate from approved page and social copy. The
 // summaries are grounded in the existing visible services and credentials;
 // no changes to testimonials, approved claims, canonicals or routing.
+const searchTitles: Readonly<Record<string, string>> = {
+  "/services/tax-advisory-planning": "Tax Advisory & Planning Sydney",
+  "/services/self-managed-super": "SMSF Compliance & Accounting Sydney",
+};
+
 const searchDescriptions: Readonly<Record<string, string>> = {
   "": "Sydney tax and accounting firm led by Dr Maheswaran Sridaran, a chartered accountant and lawyer with a doctorate in Australian tax law.",
   "/services": "Explore tax planning, tax disputes, compliance, CFO advisory and SMSF compliance at MS Accountants, a boutique Sydney tax and accounting firm.",
@@ -15,7 +20,7 @@ const searchDescriptions: Readonly<Record<string, string>> = {
   "/services/business-cfo-advisory": "Explore outsourced CFO support, due diligence, financial forecasts and loan finance support for corporate clients at MS Accountants in Sydney.",
   "/services/self-managed-super": "MS Accountants in Sydney helps with self-managed superannuation fund compliance, including contributions, pensions, records and lodgements.",
   "/services/tax-compliance-returns": "MS Accountants in Sydney assists with income tax returns, BAS, GST, FBT, payroll tax and other compliance obligations, with senior review.",
-  "/services/tax-advisory-planning": "Explore Australian tax planning for capital gains, business sales, restructures and succession with MS Accountants, a boutique Sydney firm."
+  "/services/tax-advisory-planning": "Director-led tax advice for business sales, restructures, capital gains and succession, with MS Accountants in North Strathfield, Sydney."
 };
 
 export const shareImage = {
@@ -38,6 +43,7 @@ export function withPageSocial(metadata: Metadata, path: string): Metadata {
   const imageUrls = imageList.map((image) => typeof image === "string" || image instanceof URL ? image : image.url);
   return {
     ...metadata,
+    title: searchTitles[path] ?? metadata.title,
     description: searchDescriptions[path] ?? metadata.description,
     openGraph: {
       type: "website",

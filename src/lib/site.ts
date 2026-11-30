@@ -173,6 +173,7 @@ export type Service = {
   title: string;
   tagline: string;
   intro: string[];
+  answer?: { question: string; body: string; link: { href: string; label: string } };
   helpHeading: string;
   help: HelpItem[];
   note?: string;
@@ -197,6 +198,11 @@ export const services: Service[] = [
       "Selling a business. Restructuring. Passing assets to the next generation. These are the moments where the tax bill is largest, and where a generalist working it out as they go can cost you more than they save.",
       "This is the work Dr Maheswaran Sridaran built his career on. His doctoral thesis examined how Australia taxes capital gains; his book asked the harder question still, whether it taxes them fairly. As both a chartered accountant and a lawyer, he reads the rules the way the courts do, not just the way the form does, and he has spent a career asking whether the rules, as written, produce the right answer. You feel that difference when your position is the one being tested.",
     ],
+    answer: {
+      question: "When should a business seek specialist tax advice?",
+      body: "Seek advice before committing to a major sale, restructure or succession decision so the tax implications can be considered as part of the planning process.",
+      link: { href: "/about", label: "Meet Dr Sridaran" },
+    },
     helpHeading: "What we help with",
     help: [
       {
@@ -336,6 +342,11 @@ export const services: Service[] = [
       "A self-managed super fund gives you control, and a set of obligations that have to be met precisely. Contributions, pensions, records, lodgements, and tax positions all have to stand up to scrutiny.",
       "MS Accountants handles SMSF compliance to the standard you'd expect from a firm led by a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
     ],
+    answer: {
+      question: "What SMSF compliance work does MS Accountants handle?",
+      body: "MS Accountants helps with self-managed superannuation fund compliance, including contributions, pensions, records, lodgements and tax positions. The service focuses on the fund’s accounting and compliance obligations rather than investment recommendations.",
+      link: { href: "/about", label: "Meet Dr Sridaran" },
+    },
     helpHeading: "What we help with",
     help: [
       {

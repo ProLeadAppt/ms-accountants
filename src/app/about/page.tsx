@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
+import { TextLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { StickyPin } from "@/components/motion/StickyPin";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
@@ -99,6 +100,9 @@ export default function AboutPage() {
                   the person across the table.
                 </p>
               </div>
+              <TextLink href="/services/tax-advisory-planning" className="mt-6 text-brand-red">
+                Explore tax advisory and planning
+              </TextLink>
             </Reveal>
           </div>
         </Container>

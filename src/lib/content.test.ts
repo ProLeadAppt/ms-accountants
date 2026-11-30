@@ -294,3 +294,21 @@ describe("service to client-proof mapping", () => {
     expect(getClientStoriesForService("nope")).toEqual([]);
   });
 });
+
+describe("Service answer blocks", () => {
+  it("answers when a business needs specialist tax advice and links to the director", () => {
+    expect(getService("tax-advisory-planning")?.answer).toMatchObject({
+      question: "When should a business seek specialist tax advice?",
+      link: { href: "/about", label: "Meet Dr Sridaran" },
+    });
+  });
+  it("clarifies SMSF compliance scope and links to credentials", () => {
+    expect(getService("self-managed-super")?.answer).toMatchObject({
+      question: "What SMSF compliance work does MS Accountants handle?",
+      link: { href: "/about", label: "Meet Dr Sridaran" },
+    });
+  });
+  it("does not add an unreviewed answer to unrelated services", () => {
+    expect(getService("tax-disputes-ato")?.answer).toBeUndefined();
+  });
+});
