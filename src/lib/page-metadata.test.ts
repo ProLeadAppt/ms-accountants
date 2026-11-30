@@ -52,3 +52,20 @@ describe("search descriptions", () => {
     expect(withPageSocial({ description: "Approved existing article" }, "/blog/what-to-do-ato-audit-letter").description).toBe("Approved existing article");
   });
 });
+
+describe("service search intent", () => {
+  it("targets Sydney tax planning while preserving the approved social title", async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: "tax-advisory-planning" }) });
+    expect(metadata.title).toBe("Tax Advisory & Planning Sydney");
+    expect(metadata.description).toContain("North Strathfield");
+    expect(metadata.openGraph?.title).toBe("Tax Advisory & Planning · MS Accountants");
+    expect(metadata.alternates?.canonical).toBe("/services/tax-advisory-planning");
+  });
+  it("targets SMSF compliance rather than investment advice", async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: "self-managed-super" }) });
+    expect(metadata.title).toBe("SMSF Compliance & Accounting Sydney");
+    expect(metadata.description).toContain("self-managed superannuation fund compliance");
+    expect(metadata.openGraph?.title).toBe("Self-Managed Superannuation · MS Accountants");
+    expect(metadata.alternates?.canonical).toBe("/services/self-managed-super");
+  });
+});

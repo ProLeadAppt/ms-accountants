@@ -88,6 +88,15 @@ export default async function ServiceDetailPage({
       <section className="scheme-cream py-20 lg:py-28">
         <Container size="narrow">
           <Reveal className="space-y-6 text-xl leading-relaxed text-espresso">
+            {service.answer && (
+              <div className="space-y-4">
+                <h2 className="font-serif text-3xl leading-snug">{service.answer.question}</h2>
+                <p>{service.answer.body}</p>
+                <TextLink href={service.answer.link.href} className="text-brand-red">
+                  {service.answer.link.label}
+                </TextLink>
+              </div>
+            )}
             {service.intro.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
