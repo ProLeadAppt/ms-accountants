@@ -172,7 +172,10 @@ describe("client testimonial proof corpus", () => {
   });
 
   it("preserves the approved identity corrections", () => {
-    expect(getClientStory("amarjit-singh-thind")?.name).toBe("Mr Amarjit Singh Thind");
+    const amarjit = getClientStory("amarjit-singh-thind");
+    expect(amarjit?.name).toBe("Mr Amarjit Singh Thind");
+    expect(amarjit?.fullQuote).toContain("man for all seasons");
+    expect(amarjit?.excerpt).toContain("man for all seasons");
     const murali = getClientStory("murali-pitchai");
     expect(murali?.company).toBe("HTC Global Services");
     expect(murali?.role).toBe("CFO - ROW (Rest of the world)");

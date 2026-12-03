@@ -1,4 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "msaccountants.com.au" }],
+      "destination": "https://www.msaccountants.com.au/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "ms-accountants.vercel.app" }],
+      "destination": "https://www.msaccountants.com.au/:path*",
+      "permanent": true
+    }
+  ]
 }
