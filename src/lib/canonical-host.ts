@@ -41,5 +41,7 @@ export function canonicalRedirectUrl(input: {
 
   const pathname = input.pathname.startsWith("/") ? input.pathname : `/${input.pathname}`;
   const search = input.search && !input.search.startsWith("?") ? `?${input.search}` : input.search;
+  // Always an absolute URL. A relative path would resolve against the
+  // caller's host and, for a casing-only change, redirect to itself.
   return `${canonicalOrigin}${pathname}${search}`;
 }

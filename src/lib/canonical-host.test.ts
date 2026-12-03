@@ -37,6 +37,7 @@ describe("canonical host redirects", () => {
       redirects: typeof nonCanonicalHostRedirects;
     };
     expect(vercel.redirects).toEqual(nonCanonicalHostRedirects);
+    expect(nextConfig.skipProxyUrlNormalize).toBe(true);
   });
 
   it("308s http, mixed-case www, and the apex straight to the canonical URL", () => {
@@ -67,6 +68,38 @@ describe("canonical host redirects", () => {
       pathname: "/client-stories",
       search: "",
     })).toBe("https://www.msaccountants.com.au/client-stories");
+  });
+
+  it("redirects any non-canonical casing once to the absolute URL and keeps path and query", () => {
+    expect(canonicalRedirectUrl({
+      hostHeader: "WWW.MSACCOUNTANTS.COM.AU",
+      protocol: "https",
+      pathname: "/about",
+      search: "?ref=1",
+    })).toBe("https://www.msaccountants.com.au/about?ref=1");
+
+    expect(canonicalRedirectUrl({
+      hostHeader: "Www.Msaccountants.Com.Au",
+      protocol: "https",
+      pathname: "/contact",
+      search: "",
+    })).toBe("https://www.msaccountants.com.au/contact");
+
+    expect(canonicalRedirectUrl({
+      hostHeader: "MSACCOUNTANTS.COM.AU",
+      protocol: "https",
+      pathname: "/services",
+      search: "?q=tax",
+    })).toBe("https://www.msaccountants.com.au/services?q=tax");
+  });
+
+  it("never redirects the canonical lowercase https host", () => {
+    expect(canonicalRedirectUrl({
+      hostHeader: "www.msaccountants.com.au",
+      protocol: "https",
+      pathname: "/about",
+      search: "?ref=1",
+    })).toBeNull();
   });
 
   it("leaves the canonical https host, previews, and localhost in place", () => {

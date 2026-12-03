@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { nonCanonicalHostRedirects } from "./src/lib/canonical-host";
 
 const nextConfig: NextConfig = {
+  // Keep proxy Location headers absolute. Next.js otherwise treats a
+  // different casing of the same host as one origin and rewrites the
+  // redirect to a relative path, which requests that host again.
+  skipProxyUrlNormalize: true,
   async redirects() {
     return [
       { source: "/why-us.html", destination: "/about", permanent: true },

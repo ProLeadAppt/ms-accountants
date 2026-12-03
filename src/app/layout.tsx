@@ -1,4 +1,4 @@
-import { withPageSocial } from "@/lib/page-metadata";
+import { homeDocumentTitle, withPageSocial } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
@@ -18,8 +18,7 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 export const metadata: Metadata = withPageSocial({
   metadataBase: new URL(site.url),
   title: {
-    default:
-      "MS Accountants · Sydney tax specialists led by Dr Maheswaran Sridaran",
+    default: homeDocumentTitle,
     template: "%s · MS Accountants",
   },
   description:

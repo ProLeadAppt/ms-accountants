@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { ORGANIZATION_ID } from "@/lib/schema";
+import { blogPostingGraph } from "@/lib/schema";
 
 export const guide = {
   title: "What should you do if you receive an ATO audit letter?",
@@ -32,15 +32,14 @@ export const sources = [
 export const articleGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "BlogPosting", "@id": `${site.url}${guide.path}#article`,
-      headline: guide.title, description: guide.summary,
-      mainEntityOfPage: `${site.url}${guide.path}`,
-      author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: guide.author },
-      publisher: { "@id": ORGANIZATION_ID }, datePublished: guide.published,
-      image: `${site.url}${guide.image}`, inLanguage: "en-AU",
-      citation: sources.map(({ href }) => href),
-    },
+    blogPostingGraph({
+      headline: guide.title,
+      path: guide.path,
+      datePublished: guide.published,
+      description: guide.summary,
+      imagePath: guide.image,
+      citations: sources.map(({ href }) => href),
+    }),
     {
       "@type": "BreadcrumbList",
       itemListElement: [
