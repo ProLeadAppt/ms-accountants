@@ -4,9 +4,16 @@ import { site } from "./site";
 // Search snippets are separate from approved page and social copy. The
 // summaries are grounded in the existing visible services and credentials;
 // no changes to testimonials, approved claims, canonicals or routing.
-const searchTitles: Readonly<Record<string, string>> = {
+/** Homepage document title. Kept under 60 characters. */
+export const homeDocumentTitle = "MS Accountants · Sydney tax specialists";
+
+type SearchTitle = string | { readonly absolute: string };
+
+const searchTitles: Readonly<Record<string, SearchTitle>> = {
   "/about": "Dr Sridaran, Accountant and Lawyer",
   "/client-stories": "What Clients Say About the Firm",
+  "/services": { absolute: "Tax and accounting services in North Strathfield" },
+  "/contact": { absolute: "Contact a tax accountant in North Strathfield" },
   "/services/tax-advisory-planning": "Tax Advisory & Planning Sydney",
   "/services/self-managed-super": "SMSF Compliance & Accounting Sydney",
 };

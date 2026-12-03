@@ -198,6 +198,53 @@ export function serviceGraph(service: Service) {
 }
 
 /**
+ * The one published guide. Author is the principal. Publisher is the firm.
+ * dateModified is included only when a real modification date is supplied.
+ */
+export function blogPostingGraph(article: {
+  headline: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+  description: string;
+  imagePath: string;
+  citations?: readonly string[];
+}) {
+  const pageUrl = `${site.url}${article.path}`;
+  return {
+    "@type": "BlogPosting" as const,
+    "@id": `${pageUrl}#article`,
+    headline: article.headline,
+    description: article.description,
+    mainEntityOfPage: {
+      "@type": "WebPage" as const,
+      "@id": pageUrl,
+    },
+    author: {
+      "@type": "Person" as const,
+      "@id": PRINCIPAL_ID,
+      name: "Dr Maheswaran Sridaran",
+    },
+    publisher: {
+      "@type": "Organization" as const,
+      "@id": ORGANIZATION_ID,
+      name: site.name,
+      logo: {
+        "@type": "ImageObject" as const,
+        url: organizationSchema.logo,
+      },
+    },
+    datePublished: article.datePublished,
+    ...(article.dateModified ? { dateModified: article.dateModified } : {}),
+    image: article.imagePath.startsWith("http")
+      ? article.imagePath
+      : `${site.url}${article.imagePath}`,
+    inLanguage: "en-AU",
+    ...(article.citations ? { citation: [...article.citations] } : {}),
+  };
+}
+
+/**
  * First-party publication of client-authored references. Ratings are
  * intentionally absent: the site does not infer or aggregate ratings from
  * written references. The collection records attributed words only.

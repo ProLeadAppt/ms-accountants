@@ -30,9 +30,17 @@ describe("blog routes", () => {
     expect(graph["@graph"][0]).toMatchObject({
       "@type": "BlogPosting",
       headline: "What should you do if you receive an ATO audit letter?",
-      author: { "@type": "Organization", name: "MS Accountants" },
+      author: { "@type": "Person", "@id": "https://www.msaccountants.com.au/#sridaran", name: "Dr Maheswaran Sridaran" },
+      publisher: {
+        "@type": "Organization",
+        name: "MS Accountants",
+        logo: { "@type": "ImageObject", url: "https://www.msaccountants.com.au/ms-accountants-logo.png" },
+      },
       datePublished: "2026-10-12",
-      mainEntityOfPage: "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter",
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter",
+      },
     });
     expect(graph["@graph"][0]).not.toHaveProperty("dateModified");
     expect(graph["@graph"][0].citation).toHaveLength(4);

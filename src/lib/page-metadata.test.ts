@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { withPageSocial } from "./page-metadata";
+import { homeDocumentTitle, withPageSocial } from "./page-metadata";
 import { generateMetadata } from "@/app/services/[slug]/page";
+import { metadata as servicesMetadata } from "@/app/services/page";
+import { metadata as contactMetadata } from "@/app/contact/page";
 import { organizationSchema } from "./schema";
+
+function documentTitle(title: unknown): string {
+  if (typeof title === "string") return title;
+  if (title && typeof title === "object" && "absolute" in title && typeof title.absolute === "string") return title.absolute;
+  if (title && typeof title === "object" && "default" in title && typeof title.default === "string") return title.default;
+  return "";
+}
 
 describe("page sharing metadata", () => {
   it("identifies the firm with its existing genuine logo", () => {
@@ -85,6 +94,30 @@ describe("search descriptions", () => {
   });
   it("preserves the description of pages outside the audited set", () => {
     expect(withPageSocial({ description: "Approved existing article" }, "/blog/what-to-do-ato-audit-letter").description).toBe("Approved existing article");
+  });
+});
+
+describe("search title length", () => {
+  it("keeps the homepage title within 60 characters with the firm name and Sydney tax intent", () => {
+    expect(homeDocumentTitle.length).toBeLessThanOrEqual(60);
+    expect(homeDocumentTitle).toContain("MS Accountants");
+    expect(homeDocumentTitle).toMatch(/Sydney/i);
+    expect(homeDocumentTitle).toMatch(/tax/i);
+    expect(homeDocumentTitle).not.toMatch(/[—–]/);
+  });
+
+  it("expands the services and contact titles to the phrases people search for", () => {
+    const services = documentTitle(servicesMetadata.title);
+    const contact = documentTitle(contactMetadata.title);
+    expect(services).toBe("Tax and accounting services in North Strathfield");
+    expect(contact).toBe("Contact a tax accountant in North Strathfield");
+    for (const title of [services, contact]) {
+      expect(title.length).toBeGreaterThanOrEqual(45);
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(title).not.toMatch(/[—–]/);
+    }
+    expect(servicesMetadata.openGraph?.title).toBe("Services · MS Accountants");
+    expect(contactMetadata.openGraph?.title).toBe("Contact · MS Accountants");
   });
 });
 
