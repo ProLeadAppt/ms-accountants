@@ -35,6 +35,41 @@ describe("page sharing metadata", () => {
   });
 });
 
+describe("about and client stories search snippets", () => {
+  it("uses a clearer About title and description without changing the approved social copy", () => {
+    const metadata = withPageSocial({
+      title: "About Dr Maheswaran Sridaran",
+      description: "Approved about social wording",
+      alternates: { canonical: "/about" },
+    }, "/about");
+    expect(metadata.title).toBe("Dr Sridaran, Accountant and Lawyer");
+    expect(metadata.description).toBe(
+      "Chartered accountant, lawyer and registered tax agent. Dr Maheswaran Sridaran holds a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
+    );
+    expect(metadata.openGraph?.title).toBe("About Dr Maheswaran Sridaran · MS Accountants");
+    expect(metadata.openGraph?.description).toBe("Approved about social wording");
+    expect(metadata.alternates?.canonical).toBe("/about");
+    expect(metadata.description).not.toMatch(/[—–]/);
+    expect(String(metadata.title)).not.toMatch(/[—–]/);
+  });
+
+  it("uses a clearer Client Stories title and description without changing the approved social copy", () => {
+    const metadata = withPageSocial({
+      title: "Client Stories",
+      description: "Approved stories social wording",
+      alternates: { canonical: "/client-stories" },
+    }, "/client-stories");
+    expect(metadata.title).toBe("What Clients Say About the Firm");
+    expect(metadata.description).toBe(
+      "See what clients say about MS Accountants. Attributed references cover long-term advice, ATO reviews, audit, tax compliance and business advice.",
+    );
+    expect(metadata.openGraph?.title).toBe("Client Stories · MS Accountants");
+    expect(metadata.openGraph?.description).toBe("Approved stories social wording");
+    expect(metadata.alternates?.canonical).toBe("/client-stories");
+    expect(metadata.description).not.toMatch(/[—–]/);
+  });
+});
+
 describe("search descriptions", () => {
   it("supplies specific, unique 120–160 character search summaries for the audited routes without changing sharing copy", () => {
     const paths = ["", "/services", "/client-stories", "/about", "/contact", "/blog", "/services/tax-disputes-ato", "/services/business-cfo-advisory", "/services/self-managed-super", "/services/tax-compliance-returns", "/services/tax-advisory-planning"];
