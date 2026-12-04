@@ -34,8 +34,8 @@ describe("client testimonial proof corpus", () => {
     expect(kanini.chapter).toBe("entity-establishment");
     expect(getClientStoriesForService("tax-compliance-returns").map(s => s.id)).toContain("poomahal-kumar");
   });
-  it("contains the 27 approved references with unique IDs", () => {
-    expect(clientStories).toHaveLength(27);
+  it("contains the 28 approved references with unique IDs", () => {
+    expect(clientStories).toHaveLength(28);
     expect(new Set(clientStories.map((story) => story.id)).size).toBe(clientStories.length);
     expect(getClientStory("ken-su")?.name).toBe("Ms Jian He Su (Ken)");
   });
@@ -61,6 +61,7 @@ describe("client testimonial proof corpus", () => {
       "jayne-hyde",
       "prashanthan-ranjan",
       "leonard-david-pauling",
+      "rachel-jane-harvey",
     ]);
     const longView = storyChapters.find((chapter) => chapter.id === "long-view")!;
     expect(longView.storyIds).not.toContain(jayne.id);
@@ -81,6 +82,16 @@ describe("client testimonial proof corpus", () => {
     expect(leonard.company).toBeUndefined();
     expect(JSON.stringify(leonard)).not.toContain("Danielle");
     expect(featuredStoryIds).not.toContain(leonard.id);
+  });
+
+  it("publishes Rachel's exact approved personal accounting reference", () => {
+    const rachel = getClientStory("rachel-jane-harvey")!;
+    expect(rachel).toMatchObject({ name: "Ms Rachel Jane Harvey", location: "Sydney", date: "28 July 2026", chapter: "personal-accounting-advice", serviceSlugs: [] });
+    expect(rachel.fullQuote).toBe(approvedBodies["rachel-jane-harvey"]);
+    expect(rachel.role).toBeUndefined();
+    expect(rachel.company).toBeUndefined();
+    expect(featuredStoryIds).not.toContain(rachel.id);
+    expect(JSON.stringify(clientStoriesGraph(clientStories))).toContain("Client reference from Ms Rachel Jane Harvey");
   });
 
   it("publishes P Rogers in Chapter 01 with approved attribution and no extra identifiers", () => {
