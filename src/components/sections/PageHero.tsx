@@ -9,11 +9,12 @@ type Props = {
   /** Draw the underline under the held-back em phrase (about page hero). */
   underline?: boolean;
   lede?: React.ReactNode;
+  notice?: React.ReactNode;
   children?: React.ReactNode;
 };
 
 /** Compact inner-page hero. Espresso scheme, clears the fixed header. */
-export function PageHero({ eyebrow, titleSegments, underline, lede, children }: Props) {
+export function PageHero({ eyebrow, titleSegments, underline, lede, notice, children }: Props) {
   return (
     <section className="scheme-espresso relative overflow-hidden pt-40 pb-20 lg:pt-48 lg:pb-28">
       {/* Warm radial wash to echo the homepage hero, no imagery. */}
@@ -24,6 +25,7 @@ export function PageHero({ eyebrow, titleSegments, underline, lede, children }: 
         <div className="absolute inset-0 opacity-[0.05] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]" />
       </div>
       <Container className="relative z-10">
+        {notice}
         <Reveal className="flex flex-col items-start">
           <EyebrowTag>{eyebrow}</EyebrowTag>
           <SplitHeadline

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 import { nonCanonicalHostRedirects } from "./src/lib/canonical-host";
+import { draftReviewFlag } from "./src/lib/draft-review";
 
 const nextConfig: NextConfig = {
+  // Question-keyword previews only. The live site is a preview build, so
+  // VERCEL_ENV must not turn this on.
+  env: {
+    NEXT_PUBLIC_DRAFT_REVIEW: draftReviewFlag(process.env.VERCEL_GIT_COMMIT_REF),
+  },
   // Keep proxy Location headers absolute. Next.js otherwise treats a
   // different casing of the same host as one origin and rewrites the
   // redirect to a relative path, which requests that host again.

@@ -14,8 +14,9 @@ const searchTitles: Readonly<Record<string, SearchTitle>> = {
   "/client-stories": "What Clients Say About the Firm",
   "/services": { absolute: "Tax and accounting services in North Strathfield" },
   "/contact": { absolute: "Contact a tax accountant in North Strathfield" },
-  "/services/tax-advisory-planning": "Tax Advisory & Planning Sydney",
-  "/services/self-managed-super": "SMSF Compliance & Accounting Sydney",
+  "/services/tax-disputes-ato": "ATO Audits & Tax Disputes Sydney",
+  "/services/tax-advisory-planning": "Tax Advice & Capital Gains Tax Sydney",
+  "/services/self-managed-super": "SMSF Accountant Sydney: Compliance",
 };
 
 const searchDescriptions: Readonly<Record<string, string>> = {
@@ -25,11 +26,11 @@ const searchDescriptions: Readonly<Record<string, string>> = {
   "/about": "Chartered accountant, lawyer and registered tax agent. Dr Maheswaran Sridaran holds a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
   "/contact": "Speak with Dr Sridaran at MS Accountants in Sydney about your tax or accounting matter. Find our phone, email and North Strathfield office details.",
   "/blog": "Read practical tax guides from MS Accountants in Sydney, including what to check when you receive ATO correspondence and how to gather records.",
-  "/services/tax-disputes-ato": "Get help with ATO audits, investigations, objections, appeals and tax litigation from MS Accountants, led by a chartered accountant and lawyer.",
+  "/services/tax-disputes-ato": "Got an ATO audit letter or want to dispute an assessment? Sydney help with audits, objections, appeals and tax litigation, led by an accountant and lawyer.",
   "/services/business-cfo-advisory": "Explore outsourced CFO support, due diligence, financial forecasts and loan finance support for corporate clients at MS Accountants in Sydney.",
-  "/services/self-managed-super": "MS Accountants in Sydney helps with self-managed superannuation fund compliance, including contributions, pensions, records and lodgements.",
+  "/services/self-managed-super": "What does an SMSF accountant do? MS Accountants in Sydney helps self-managed super funds with contributions, pensions, records, compliance and lodgements.",
   "/services/tax-compliance-returns": "MS Accountants in Sydney assists with income tax returns, BAS, GST, FBT, payroll tax and other compliance obligations, with senior review.",
-  "/services/tax-advisory-planning": "Director-led tax advice for business sales, restructures, capital gains and succession, with MS Accountants in North Strathfield, Sydney."
+  "/services/tax-advisory-planning": "Specialist tax advice in Sydney on capital gains tax, transactions, restructures, estate planning and share valuations, modelled before you commit."
 };
 
 export const shareImage = {

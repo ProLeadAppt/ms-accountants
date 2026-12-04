@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { draftReviewFlag } from "./draft-review";
 import { nav, site } from "./site";
 
 describe("legacy URLs and discovery", () => {
@@ -17,6 +18,12 @@ describe("legacy URLs and discovery", () => {
     expect(await nextConfig.redirects!()).toContainEqual({
       source: "/our-people.html", destination: "/about", permanent: true,
     });
+  });
+
+  it("sets the draft review flag from the git ref, not the deploy target", () => {
+    expect(nextConfig.env?.NEXT_PUBLIC_DRAFT_REVIEW).toBe(
+      draftReviewFlag(process.env.VERCEL_GIT_COMMIT_REF),
+    );
   });
 
   it.each(["/services", "/contact"])("keeps %s discoverable from navigation and the sitemap", (path) => {
