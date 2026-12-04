@@ -245,9 +245,10 @@ export function blogPostingGraph(article: {
 }
 
 /**
- * First-party publication of client-authored references. Ratings are
- * intentionally absent: the site does not infer or aggregate ratings from
- * written references. The collection records attributed words only.
+ * First-party publication of client-authored references. Each item is a
+ * Quotation, not a Review. These are attributed words, and the site does
+ * not infer or aggregate ratings from them. Do not add reviewRating,
+ * aggregateRating, or star markup.
  */
 export function clientStoriesGraph(stories: ClientStory[]) {
   const url = `${site.url}/client-stories`;
@@ -273,11 +274,11 @@ export function clientStoriesGraph(stories: ClientStory[]) {
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "Review",
+            "@type": "Quotation",
             name: `Client reference from ${story.name}`,
-            reviewBody: story.fullQuote,
-            author: { "@type": "Person", name: story.name },
-            itemReviewed: { "@id": ORGANIZATION_ID },
+            text: story.fullQuote,
+            creator: { "@type": "Person", name: story.name },
+            about: { "@id": ORGANIZATION_ID },
           },
         })),
       },

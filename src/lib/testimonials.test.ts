@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import approvedBodies from "./approved-reference-bodies.json";
-import { clientStoriesGraph } from "./schema";
+import { ORGANIZATION_ID, clientStoriesGraph } from "./schema";
 import {
   clientStories,
   featuredStoryIds,
@@ -281,12 +281,31 @@ describe("client testimonial proof corpus", () => {
     expect(featuredStoryIds).toContain("daniel-jones");
   });
 
-  it("publishes every reference as structured data without inferred ratings", () => {
+  it("publishes every reference as a quotation without inferred ratings", () => {
     const graph = JSON.stringify(clientStoriesGraph(clientStories));
+    const data = clientStoriesGraph(clientStories) as {
+      "@graph": Array<{ itemListElement?: Array<{ item: Record<string, unknown> }> }>;
+    };
+    const items = data["@graph"].find((node) => node.itemListElement)?.itemListElement ?? [];
+    expect(items).toHaveLength(clientStories.length);
+    for (const entry of items) {
+      expect(entry.item["@type"]).toBe("Quotation");
+      expect(entry.item).toHaveProperty("text");
+      expect(entry.item).toHaveProperty("creator");
+      expect(entry.item.about).toEqual({ "@id": ORGANIZATION_ID });
+      expect(entry.item).not.toHaveProperty("reviewBody");
+      expect(entry.item).not.toHaveProperty("author");
+      expect(entry.item).not.toHaveProperty("itemReviewed");
+      expect(entry.item).not.toHaveProperty("reviewRating");
+    }
     expect(graph).toContain(`"numberOfItems":${clientStories.length}`);
     expect(graph).toContain('"Client reference from Daniel Jones"');
+    expect(graph).toContain('"@type":"Quotation"');
+    expect(graph).not.toContain('"@type":"Review"');
+    expect(graph).not.toContain("reviewBody");
     expect(graph).not.toContain("reviewRating");
     expect(graph).not.toContain("aggregateRating");
+    expect(graph).not.toContain("itemReviewed");
     expect(graph).toContain("Ms Jian He Su (Ken)");
     expect(graph).toContain('"Client reference from Ms Jayne Hyde"');
     expect(graph).toContain('"Client reference from Mr Prashanthan Ranjan"');
