@@ -122,12 +122,25 @@ describe("search title length", () => {
 });
 
 describe("service search intent", () => {
-  it("targets Sydney tax planning while preserving the approved social title", async () => {
+  it("targets capital gains tax advice while preserving the approved social title", async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: "tax-advisory-planning" }) });
-    expect(metadata.title).toBe("Tax Advisory & Planning Sydney");
-    expect(metadata.description).toContain("North Strathfield");
+    expect(metadata.title).toBe("Tax Advice & Capital Gains Tax Sydney");
+    expect(`${metadata.title} · MS Accountants`.length).toBeLessThanOrEqual(60);
+    expect(metadata.description).toBe(
+      "Specialist tax advice in Sydney on capital gains tax, transactions, restructures, estate planning and share valuations, modelled before you commit.",
+    );
     expect(metadata.openGraph?.title).toBe("Tax Advisory & Planning · MS Accountants");
     expect(metadata.alternates?.canonical).toBe("/services/tax-advisory-planning");
+  });
+  it("targets ATO audits and tax disputes while preserving the approved social title", async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: "tax-disputes-ato" }) });
+    expect(metadata.title).toBe("ATO Audits & Tax Disputes Sydney");
+    expect(`${metadata.title} · MS Accountants`.length).toBeLessThanOrEqual(60);
+    expect(metadata.description).toBe(
+      "Got an ATO audit letter or want to dispute an assessment? Sydney help with audits, objections, appeals and tax litigation, led by an accountant and lawyer.",
+    );
+    expect(metadata.openGraph?.title).toBe("Tax Disputes, Investigations & Litigation · MS Accountants");
+    expect(metadata.alternates?.canonical).toBe("/services/tax-disputes-ato");
   });
   it("targets SMSF accountant wording rather than investment advice", async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: "self-managed-super" }) });

@@ -164,6 +164,12 @@ export const credentialCards = [
 
 export type HelpItem = { term: string; desc: string } | string;
 
+export type ServiceFaq = {
+  question: string;
+  answer: string;
+  link?: { href: string; label: string };
+};
+
 export type Service = {
   slug: string;
   navTitle: string;
@@ -173,7 +179,9 @@ export type Service = {
   title: string;
   tagline: string;
   intro: string[];
+  lead?: { question: string; body: string };
   answer?: { question: string; body: string; link: { href: string; label: string } };
+  faqs?: readonly ServiceFaq[];
   helpHeading: string;
   help: HelpItem[];
   note?: string;
@@ -265,6 +273,24 @@ export const services: Service[] = [
       },
     ],
     why: "Arguing a tax position is part technical, part advocacy. Few accountants have taught the law, published on it, and argued the disputes; fewer still are also lawyers, qualified to take a matter all the way to litigation. Dr Sridaran is, and he has questioned in print whether the High Court, the Full Federal Court and the Commissioner got it right. The tax authority's position is not the last word; it is an argument, and arguments can be answered, and if necessary, litigated. You want someone who works that way before you respond, not after.",
+    faqs: [
+      {
+        question: "What should I do if I get an ATO audit letter?",
+        answer:
+          "First check the letter is genuine, using contact details you find yourself on ato.gov.au. Then read exactly what is being asked, which periods are involved and the response date. Gather the records requested and keep everything together. If the request is unclear or the deadline is close, get advice early. Our ATO letter guide walks through each step.",
+        link: { href: "/blog/what-to-do-ato-audit-letter", label: "ATO letter guide" },
+      },
+      {
+        question: "Can I dispute an ATO decision?",
+        answer:
+          "Yes. If you disagree with an assessment or another ATO decision, you can usually lodge an objection. Time limits range from 60 days to 4 years depending on the decision. For most individuals and small businesses, an income tax assessment can be objected to within 2 years. If the objection is not resolved, external review may be possible.",
+      },
+      {
+        question: "Do I need an accountant or a tax lawyer for an ATO dispute?",
+        answer:
+          "It depends on the stage. An accountant can organise records, explain the figures and respond to ATO requests. If a matter moves towards a formal objection, tribunal review or court, legal advice matters too. MS Accountants is led by a chartered accountant who is also a lawyer, so both sides of the matter are looked at together.",
+      },
+    ],
     image: "/generated/tax-disputes-1.jpg",
   },
   {
@@ -342,6 +368,10 @@ export const services: Service[] = [
       "A self-managed super fund gives you control, and a set of obligations that have to be met precisely. Contributions, pensions, records, lodgements, and tax positions all have to stand up to scrutiny.",
       "MS Accountants handles SMSF compliance to the standard you'd expect from a firm led by a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
     ],
+    lead: {
+      question: "What does an SMSF accountant do?",
+      body: "An SMSF accountant keeps your self-managed super fund's records and reporting in order. That includes accounting for contributions and pensions, preparing the fund's financial statements and annual return, and helping trustees stay compliant. Each year the fund must also be audited by an independent, ASIC-registered SMSF auditor, who is separate from your accountant.",
+    },
     answer: {
       question: "What SMSF compliance work does MS Accountants handle?",
       body: "MS Accountants helps with self-managed superannuation fund compliance, including contributions, pensions, records, lodgements and tax positions. The service focuses on the fund’s accounting and compliance obligations rather than investment recommendations.",

@@ -6,9 +6,14 @@ import { HeroTimeline } from "@/components/motion/HeroTimeline";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { directorProfile, site } from "@/lib/site";
 
-export function Hero() {
+export function Hero({ notice }: { notice?: React.ReactNode }) {
   return (
     <section className="scheme-espresso relative min-h-[100svh] overflow-hidden">
+      {notice ? (
+        <div className="relative z-20 px-6 pt-28 sm:px-8 lg:px-12">
+          <div className="mx-auto w-full max-w-[78rem]">{notice}</div>
+        </div>
+      ) : null}
       {/* HeroTimeline scopes the GSAP timeline. The background lives INSIDE it so
           the load scale-in and the scroll parallax actually target it, while the
           z-0/z-10 split keeps the media behind the content. */}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DraftReviewNotice } from "@/components/layout/DraftReviewNotice";
 import { Container } from "@/components/layout/Container";
 import { EyebrowTag } from "@/components/ui/EyebrowTag";
 import { Icon } from "@/components/ui/Icon";
@@ -13,10 +14,51 @@ import { WordReveal } from "@/components/motion/WordReveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceProof } from "@/components/proof/ServiceProof";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { services, getService } from "@/lib/services";
+import { services, getService, type Service } from "@/lib/services";
 import { serviceGraph } from "@/lib/schema";
 
 type Params = { slug: string };
+
+function draftItemsFor(service: Service): readonly string[] | null {
+  if (service.slug === "tax-disputes-ato") {
+    return [
+      "Search title and meta description",
+      "Common questions, including the objection time limits",
+      'The words "chartered accountant who is also a lawyer"',
+    ];
+  }
+  if (service.slug === "self-managed-super" && service.lead) {
+    return ['The heading "What does an SMSF accountant do?" and the answer under it'];
+  }
+  if (service.slug === "tax-advisory-planning") {
+    return ["Search title and meta description"];
+  }
+  if (service.slug === "tax-compliance-returns") {
+    return ['The ATO guide link after "What we help with"'];
+  }
+  return null;
+}
+
+function FaqAnswer({
+  answer,
+  link,
+}: {
+  answer: string;
+  link?: { href: string; label: string };
+}) {
+  if (!link) return answer;
+  const index = answer.indexOf(link.label);
+  if (index < 0) return answer;
+  return (
+    <>
+      {answer.slice(0, index)}
+      <TextLink href={link.href} inline className="text-brand-red">
+        {link.label}
+      </TextLink>
+      {answer.slice(index + link.label.length)}
+    </>
+  );
+}
 
 export function generateStaticParams(): Params[] {
   return services.map((s) => ({ slug: s.slug }));
@@ -47,6 +89,7 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
+  const draftItems = draftItemsFor(service);
 
   return (
     <>
@@ -58,6 +101,7 @@ export default async function ServiceDetailPage({
         eyebrow={service.flagship ? "Flagship service" : "Service"}
         titleSegments={[{ text: service.title }]}
         lede={service.tagline}
+        notice={draftItems ? <DraftReviewNotice items={draftItems} /> : undefined}
       />
 
       {/* Editorial image band */}
@@ -88,6 +132,12 @@ export default async function ServiceDetailPage({
       <section className="scheme-cream py-20 lg:py-28">
         <Container size="narrow">
           <Reveal className="space-y-6 text-xl leading-relaxed text-espresso">
+            {service.lead && (
+              <div className="space-y-4">
+                <h2 className="font-serif text-3xl leading-snug">{service.lead.question}</h2>
+                <p>{service.lead.body}</p>
+              </div>
+            )}
             {service.answer && (
               <div className="space-y-4">
                 <h2 className="font-serif text-3xl leading-snug">{service.answer.question}</h2>
@@ -142,6 +192,15 @@ export default async function ServiceDetailPage({
               </p>
             </Reveal>
           )}
+
+          {service.slug === "tax-compliance-returns" && (
+            <p className="mt-10 max-w-3xl text-lg leading-relaxed">
+              If the ATO contacts you about a return or activity statement, start with our guide:{" "}
+              <TextLink href="/blog/what-to-do-ato-audit-letter" inline punctuation="." className="text-brand-red">
+                what to do when an ATO letter arrives
+              </TextLink>
+            </p>
+          )}
         </Container>
       </section>
 
@@ -159,6 +218,24 @@ export default async function ServiceDetailPage({
       </section>
 
       <ServiceProof slug={service.slug} />
+
+      {service.faqs && service.faqs.length > 0 && (
+        <section className="scheme-cream py-16 lg:py-20">
+          <Container size="narrow">
+            <h2 className="font-serif text-3xl leading-snug">Common questions</h2>
+            <div className="mt-10 space-y-10">
+              {service.faqs.map((faq) => (
+                <div key={faq.question}>
+                  <h3 className="font-serif text-2xl leading-snug">{faq.question}</h3>
+                  <p className="mt-4 text-lg leading-relaxed">
+                    <FaqAnswer answer={faq.answer} link={faq.link} />
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {service.slug === "tax-disputes-ato" && (
         <section className="scheme-sand py-12">

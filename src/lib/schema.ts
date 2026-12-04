@@ -193,6 +193,21 @@ export function serviceGraph(service: Service) {
           { "@type": "ListItem", position: 3, name: service.title, item: url },
         ],
       },
+      ...(service.faqs?.length
+        ? [
+            {
+              "@type": "FAQPage" as const,
+              mainEntity: service.faqs.map((faq) => ({
+                "@type": "Question" as const,
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer" as const,
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

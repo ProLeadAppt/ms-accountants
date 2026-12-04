@@ -120,25 +120,55 @@ export function TextLink({
   children,
   href,
   className,
+  inline = false,
+  punctuation,
 }: {
   children: React.ReactNode;
   href: string;
   className?: string;
+  /** Sit in a sentence so the label can wrap. The arrow stays with the last word. */
+  inline?: boolean;
+  /** Sentence punctuation kept on the same line as the arrow. */
+  punctuation?: string;
 }) {
+  const label = typeof children === "string" ? children : "";
+  const splitAt = label.lastIndexOf(" ");
+  const lead = inline && splitAt > 0 ? label.slice(0, splitAt + 1) : "";
+  const last = inline && splitAt > 0 ? label.slice(splitAt + 1) : label;
   return (
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-sans text-[0.95rem] font-medium text-current",
+        inline
+          ? "group font-sans text-[0.95rem] font-medium text-current"
+          : "group inline-flex items-center gap-2 font-sans text-[0.95rem] font-medium text-current",
         className,
       )}
     >
-      <span className="link-underline">{children}</span>
-      <Icon
-        name="arrow"
-        size={14}
-        className="transition-transform duration-300 group-hover:translate-x-1"
-      />
+      {inline ? (
+        <span className="link-underline">
+          {lead}
+          <span className="whitespace-nowrap">
+            {last}
+            {"\u00A0"}
+            <Icon
+              name="arrow"
+              size={14}
+              className="inline-block align-[-0.15em] transition-transform duration-300 group-hover:translate-x-1"
+            />
+            {punctuation}
+          </span>
+        </span>
+      ) : (
+        <>
+          <span className="link-underline">{children}</span>
+          <Icon
+            name="arrow"
+            size={14}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </>
+      )}
     </Link>
   );
 }
