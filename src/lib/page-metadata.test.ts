@@ -129,10 +129,14 @@ describe("service search intent", () => {
     expect(metadata.openGraph?.title).toBe("Tax Advisory & Planning · MS Accountants");
     expect(metadata.alternates?.canonical).toBe("/services/tax-advisory-planning");
   });
-  it("targets SMSF compliance rather than investment advice", async () => {
+  it("targets SMSF accountant wording rather than investment advice", async () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: "self-managed-super" }) });
-    expect(metadata.title).toBe("SMSF Compliance & Accounting Sydney");
-    expect(metadata.description).toContain("self-managed superannuation fund compliance");
+    expect(metadata.title).toBe("SMSF Accountant Sydney: Compliance");
+    expect(`${metadata.title} · MS Accountants`.length).toBeLessThanOrEqual(60);
+    expect(metadata.description).toBe(
+      "What does an SMSF accountant do? MS Accountants in Sydney helps self-managed super funds with contributions, pensions, records, compliance and lodgements.",
+    );
+    expect(metadata.description).not.toMatch(/investment/i);
     expect(metadata.openGraph?.title).toBe("Self-Managed Superannuation · MS Accountants");
     expect(metadata.alternates?.canonical).toBe("/services/self-managed-super");
   });
