@@ -18,6 +18,7 @@ import {
   servicesPageDescription,
 } from "./site";
 import { services, getService } from "./services";
+import { serviceGraph } from "./schema";
 import {
   clientStories,
   serviceStoryIds,
@@ -310,5 +311,78 @@ describe("Service answer blocks", () => {
   });
   it("does not add an unreviewed answer to unrelated services", () => {
     expect(getService("tax-disputes-ato")?.answer).toBeUndefined();
+  });
+});
+
+describe("section 4 service drafts", () => {
+  const longDash = /[\u2014\u2013]/;
+
+  it("adds answer-first dispute sections and the ATO letter guide", () => {
+    const service = getService("tax-disputes-ato");
+    expect(service?.topics?.map((topic) => topic.heading)).toEqual([
+      "How does the firm assist with an ATO audit?",
+      "How does the firm assist with an objection?",
+      "How does the firm assist with a tax debt conversation?",
+    ]);
+    expect(service?.topics?.[0]?.link).toEqual({
+      href: "/blog/what-to-do-ato-audit-letter",
+      label: "What to do when ATO correspondence arrives",
+    });
+    const copy = JSON.stringify(service?.topics);
+    expect(copy).not.toMatch(longDash);
+    expect(copy).not.toMatch(/guarantee|will save|\$\d|Rogers|Harvey/i);
+    expect(copy).toMatch(/does not promise|does not predict|does not agree/);
+  });
+
+  it("adds a descriptive capital gains section without an outcome promise", () => {
+    const topic = getService("tax-advisory-planning")?.topics?.[0];
+    expect(topic?.heading).toBe("How does the firm assist with capital gains tax?");
+    expect(topic?.paragraphs.join(" ")).toContain("does not promise a concession");
+    expect(JSON.stringify(topic)).not.toMatch(longDash);
+    expect(JSON.stringify(topic)).not.toMatch(/Division 152|main residence|50%/);
+  });
+
+  it("adds Sydney context and visible FAQs for SMSF and CFO advisory", () => {
+    const smsf = getService("self-managed-super");
+    const cfo = getService("business-cfo-advisory");
+    expect(smsf?.intro.join(" ")).toContain("Sydney office in North Strathfield");
+    expect(cfo?.intro.join(" ")).toContain("corporate clients in Sydney");
+    expect(smsf?.faqs?.map((faq) => faq.question)).toEqual([
+      "Does SMSF work include investment advice?",
+      "Where is the SMSF compliance work done?",
+      "Who reviews the SMSF file?",
+    ]);
+    expect(cfo?.faqs?.map((faq) => faq.question)).toEqual([
+      "What does business and CFO advisory include?",
+      "Does the firm lend money or promise that finance will be approved?",
+      "Is this support available in Sydney?",
+    ]);
+    expect(JSON.stringify(smsf)).not.toMatch(/SMSF audit/i);
+    expect(JSON.stringify(cfo)).not.toContain("equity finance");
+    expect(JSON.stringify([smsf?.faqs, cfo?.faqs])).not.toMatch(longDash);
+  });
+
+  it("emits FAQPage schema only from the visible questions", () => {
+    for (const slug of ["self-managed-super", "business-cfo-advisory"] as const) {
+      const service = getService(slug);
+      expect(service?.faqs?.length).toBeGreaterThan(0);
+      const graph = serviceGraph(service!);
+      const faq = graph["@graph"].find((node) => node["@type"] === "FAQPage");
+      if (!faq || faq["@type"] !== "FAQPage" || !faq.mainEntity) {
+        throw new Error(`FAQPage missing for ${slug}`);
+      }
+      expect(faq.mainEntity.map((item) => item.name)).toEqual(
+        service!.faqs!.map((item) => item.question),
+      );
+      expect(faq.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(
+        service!.faqs!.map((item) => item.answer),
+      );
+    }
+
+    for (const slug of ["tax-disputes-ato", "tax-advisory-planning", "tax-compliance-returns"] as const) {
+      const service = getService(slug);
+      const graph = serviceGraph(service!);
+      expect(graph["@graph"].some((node) => node["@type"] === "FAQPage")).toBe(false);
+    }
   });
 });

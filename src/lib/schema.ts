@@ -164,9 +164,14 @@ export const rootGraph = {
   "@graph": [organizationSchema, websiteSchema, principalSchema],
 };
 
-/** Per-service graph: the Service itself plus its place in the hierarchy. */
+/**
+ * Per-service graph: the Service itself plus its place in the hierarchy.
+ * FAQPage is added only when the page has visible FAQs, and the questions
+ * are the same `service.faqs` array the page renders. No other page gets it.
+ */
 export function serviceGraph(service: Service) {
   const url = `${site.url}/services/${service.slug}`;
+  const faqs = service.faqs ?? [];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -193,6 +198,22 @@ export function serviceGraph(service: Service) {
           { "@type": "ListItem", position: 3, name: service.title, item: url },
         ],
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage" as const,
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question" as const,
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer" as const,
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }
