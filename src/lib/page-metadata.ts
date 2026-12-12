@@ -4,8 +4,13 @@ import { site } from "./site";
 // Search snippets are separate from approved page and social copy. The
 // summaries are grounded in the existing visible services and credentials;
 // no changes to testimonials, approved claims, canonicals or routing.
-/** Homepage document title. Kept under 60 characters. */
-export const homeDocumentTitle = "MS Accountants · Sydney tax specialists";
+/**
+ * Homepage document title. Draft for Sri and Tyson.
+ * 54 characters, under the 60-character snippet limit, with the brand,
+ * Sydney tax accountant intent, and tax disputes.
+ */
+export const homeDocumentTitle =
+  "MS Accountants | Sydney Tax Accountants & Tax Disputes";
 
 type SearchTitle = string | { readonly absolute: string };
 

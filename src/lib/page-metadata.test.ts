@@ -99,10 +99,15 @@ describe("search descriptions", () => {
 
 describe("search title length", () => {
   it("keeps the homepage title within 60 characters with the firm name and Sydney tax intent", () => {
+    expect(homeDocumentTitle).toBe(
+      "MS Accountants | Sydney Tax Accountants & Tax Disputes",
+    );
+    expect(homeDocumentTitle.length).toBe(54);
     expect(homeDocumentTitle.length).toBeLessThanOrEqual(60);
     expect(homeDocumentTitle).toContain("MS Accountants");
-    expect(homeDocumentTitle).toMatch(/Sydney/i);
-    expect(homeDocumentTitle).toMatch(/tax/i);
+    expect(homeDocumentTitle).toMatch(/Sydney/);
+    expect(homeDocumentTitle).toMatch(/Tax Accountants/);
+    expect(homeDocumentTitle).toMatch(/Tax Disputes/);
     expect(homeDocumentTitle).not.toMatch(/[—–]/);
   });
 
