@@ -50,7 +50,7 @@ export default function BlogPage() {
               <Link href={`${guide.path}#response-deadline`}><span>03</span>How long do I have to respond?<span aria-hidden="true">↗</span></Link>
             </div>
           </nav>
-          <p className={styles.indexNote}>General information, not advice for your circumstances. <Link href="/contact">Speak with MS Accountants</Link> if you need help understanding your next step.</p>
+          <p className={styles.indexNote}>General information, not advice for your circumstances. <Link href="/contact">Speak with MS Accountants</Link> if you need help understanding your next step. The firm&apos;s <Link href="/services">tax and accounting services</Link> are listed separately.</p>
         </Container>
       </section>
     </>

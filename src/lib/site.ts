@@ -42,6 +42,13 @@ export const site = {
   },
 } as const;
 
+/**
+ * Plain who, what, where and how to contact. Built only from facts already
+ * on the site. The phone is the main number. The mobile is a second contact.
+ * Existing claim sentences are left as they are.
+ */
+export const firmAnswer = `${site.name} is a tax and accounting firm in ${site.contact.officeAddressParts.addressLocality}, Sydney. Dr Maheswaran Sridaran leads the firm. The work covers tax planning, tax disputes, tax returns, business advice and self-managed super funds. Call ${site.contact.phone}. The mobile number ${site.contact.mobile} is a second way to call. The office is ${site.contact.officeAddress}.`;
+
 export const directorProfile = {
   homeCredential:
     "Led by Dr Maheswaran Sridaran, chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",

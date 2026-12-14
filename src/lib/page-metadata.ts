@@ -27,7 +27,7 @@ const searchDescriptions: Readonly<Record<string, string>> = {
   "": "Sydney tax and accounting firm led by Dr Maheswaran Sridaran, a chartered accountant and lawyer with a doctorate in Australian tax law.",
   "/services": "Explore tax planning, tax disputes, compliance, CFO advisory and SMSF compliance at MS Accountants, a boutique Sydney tax and accounting firm.",
   "/client-stories": "See what clients say about MS Accountants. Attributed references cover long-term advice, ATO reviews, audit, tax compliance and business advice.",
-  "/about": "Chartered accountant, lawyer and registered tax agent. Dr Maheswaran Sridaran holds a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
+  "/about": "Chartered accountant, lawyer, registered tax agent. Dr Maheswaran Sridaran has a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
   "/contact": "Speak with Dr Sridaran at MS Accountants in Sydney about your tax or accounting matter. Find our phone, email and North Strathfield office details.",
   "/blog": "Read practical tax guides from MS Accountants in Sydney, including what to check when you receive ATO correspondence and how to gather records.",
   "/services/tax-disputes-ato": "Get help with ATO audits, investigations, objections, appeals and tax litigation from MS Accountants, led by a chartered accountant and lawyer.",

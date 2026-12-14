@@ -53,8 +53,9 @@ describe("about and client stories search snippets", () => {
     }, "/about");
     expect(metadata.title).toBe("Dr Sridaran, Accountant and Lawyer");
     expect(metadata.description).toBe(
-      "Chartered accountant, lawyer and registered tax agent. Dr Maheswaran Sridaran holds a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
+      "Chartered accountant, lawyer, registered tax agent. Dr Maheswaran Sridaran has a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
     );
+    expect(metadata.description?.length).toBeLessThanOrEqual(155);
     expect(metadata.openGraph?.title).toBe("About Dr Maheswaran Sridaran · MS Accountants");
     expect(metadata.openGraph?.description).toBe("Approved about social wording");
     expect(metadata.alternates?.canonical).toBe("/about");
@@ -87,7 +88,7 @@ describe("search descriptions", () => {
       expect(metadata.openGraph?.description).toBe("Approved social wording");
       expect(metadata.twitter?.description).toBe("Approved social wording");
       expect(metadata.description?.length).toBeGreaterThanOrEqual(120);
-      expect(metadata.description?.length).toBeLessThanOrEqual(160);
+      expect(metadata.description?.length).toBeLessThanOrEqual(155);
       return metadata.description;
     });
     expect(new Set(descriptions).size).toBe(paths.length);

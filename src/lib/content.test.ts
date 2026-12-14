@@ -15,10 +15,11 @@ import {
   promiseCopy,
   missionPrinciples,
   directorProfile,
+  firmAnswer,
   servicesPageDescription,
 } from "./site";
 import { services, getService } from "./services";
-import { serviceGraph } from "./schema";
+import { serviceGraph, visibleServiceFaqs } from "./schema";
 import {
   clientStories,
   serviceStoryIds,
@@ -144,7 +145,7 @@ describe("content library", () => {
   it("has no unresolved placeholders in user-facing site fields", () => {
     const blob = JSON.stringify({
       site, nav, valueStats, credentialCards, authorityItems, team, teamCollective,
-      voiceQuote, howItWorksSteps, promiseCopy,
+      voiceQuote, howItWorksSteps, promiseCopy, firmAnswer,
     });
     expect(blob).not.toContain("[[");
   });
@@ -153,9 +154,10 @@ describe("content library", () => {
     const blob = JSON.stringify({
       site, nav, valueStats, credentialCards, authorityItems,
       team, teamCollective, services, publications, book,
-      voiceQuote, howItWorksSteps, promiseCopy,
+      voiceQuote, howItWorksSteps, promiseCopy, firmAnswer,
     });
     expect(blob).not.toContain("—");
+    expect(blob).not.toContain("–");
   });
 });
 
@@ -363,26 +365,21 @@ describe("section 4 service drafts", () => {
   });
 
   it("emits FAQPage schema only from the visible questions", () => {
-    for (const slug of ["self-managed-super", "business-cfo-advisory"] as const) {
+    for (const slug of ["self-managed-super", "business-cfo-advisory", "tax-disputes-ato", "tax-advisory-planning"] as const) {
       const service = getService(slug);
-      expect(service?.faqs?.length).toBeGreaterThan(0);
+      const visible = visibleServiceFaqs(service!);
+      expect(visible.length).toBeGreaterThan(0);
       const graph = serviceGraph(service!);
       const faq = graph["@graph"].find((node) => node["@type"] === "FAQPage");
       if (!faq || faq["@type"] !== "FAQPage" || !faq.mainEntity) {
         throw new Error(`FAQPage missing for ${slug}`);
       }
-      expect(faq.mainEntity.map((item) => item.name)).toEqual(
-        service!.faqs!.map((item) => item.question),
-      );
-      expect(faq.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(
-        service!.faqs!.map((item) => item.answer),
-      );
+      expect(faq.mainEntity.map((item) => item.name)).toEqual(visible.map((item) => item.question));
+      expect(faq.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(visible.map((item) => item.answer));
     }
 
-    for (const slug of ["tax-disputes-ato", "tax-advisory-planning", "tax-compliance-returns"] as const) {
-      const service = getService(slug);
-      const graph = serviceGraph(service!);
-      expect(graph["@graph"].some((node) => node["@type"] === "FAQPage")).toBe(false);
-    }
+    const compliance = getService("tax-compliance-returns");
+    expect(visibleServiceFaqs(compliance!)).toEqual([]);
+    expect(serviceGraph(compliance!)["@graph"].some((node) => node["@type"] === "FAQPage")).toBe(false);
   });
 });
