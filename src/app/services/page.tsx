@@ -11,6 +11,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ClientVoicesBand } from "@/components/proof/ClientVoicesBand";
 import { services } from "@/lib/services";
 import { servicesPageDescription } from "@/lib/site";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 export const metadata: Metadata = withPageSocial({
   title: "Services",
@@ -37,6 +38,7 @@ export default function ServicesPage() {
           { text: "on every file." },
         ]}
         lede="The work spans planning; disputes, investigations and litigation; compliance; advisory; and SMSF compliance. What does not change is who reviews it. Every engagement passes under Dr Sridaran personally, a chartered accountant who is also a lawyer that specialises in Australian tax law."
+        answer={<FirmAnswer className="text-base leading-relaxed text-[var(--muted)]" />}
       />
 
       <section className="scheme-cream py-20 lg:py-28">
@@ -102,6 +104,9 @@ export default function ServicesPage() {
               about the question in front of you, and the right service follows
               from there.
             </p>
+            <TextLink href="/blog/what-to-do-ato-audit-letter" className="mt-6 text-brand-red">
+              What to do when ATO correspondence arrives
+            </TextLink>
           </Reveal>
         </Container>
       </section>

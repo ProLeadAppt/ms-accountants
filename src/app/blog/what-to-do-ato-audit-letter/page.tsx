@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { site } from "@/lib/site";
-import { guide, sections, sources, articleGraph } from "../guide";
+import { guide, sections, sources, articleGraph, commonQuestions } from "../guide";
 import styles from "../blog.module.css";
 
 export const metadata: Metadata = withPageSocial({
@@ -43,6 +43,7 @@ export default function AtoLetterArticle() {
                 <ol>{sections.map(({id,label}) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
               </nav>
               <Link href="/blog" className={styles.backLink}>← All guides</Link>
+              <Link href="/services" className={styles.backLink}>All services</Link>
             </aside>
             <article className={styles.article}>
               <div className={styles.answer} aria-labelledby="first-answer">
@@ -95,14 +96,12 @@ export default function AtoLetterArticle() {
 <p>Identify the point of disagreement and the records that support your position. Ask which response or review process applies to the document you have received. An information request, proposed position and issued assessment should not be treated as interchangeable.</p>
 <p>Formal objections have requirements and time limits. These vary with the decision and circumstances; there is no single deadline that should be assumed from a general article. The ATO&#x27;s <a href="https://www.ato.gov.au/law/view/document?DocID=TXR/TR20115/NAT/ATO/00001">income-tax objection guidance</a> sets out how those requirements work. Have the current rules and your own notice checked before relying on a date.</p>
 <h2 id="common-questions">Common questions</h2>
-<h3>Does an ATO letter mean I have done something wrong?</h3>
-<p>Read what the letter actually says. A request for information asks for material to examine an issue; it should not be treated as a final conclusion about your position. If an assessment or decision has already been issued, review that document and its next steps separately.</p>
-<h3 id="response-deadline">How long do I have to respond?</h3>
-<p>Check the date in the letter or notice and confirm any uncertainty promptly. The relevant period depends on the request or decision. Do not assume a general online example gives you the right deadline.</p>
-<h3>Can my accountant respond for me?</h3>
-<p>An appropriately authorised adviser may help organise records and communicate with the ATO. Confirm the scope of that authority and whether anything still needs your own response, approval or attendance.</p>
-<h3>What should I bring to the first meeting?</h3>
-<p>The complete letter, its attachments, the response date, earlier correspondence and a short outline of the issue are a useful start. Ask for a secure way to provide the supporting records.</p>
+{commonQuestions.map((item) => (
+  <div key={item.question}>
+    <h3 id={"id" in item ? item.id : undefined}>{item.question}</h3>
+    <p>{item.answer}</p>
+  </div>
+))}
 <h2 id="next-step">Need help understanding the next step?</h2>
 <p>If you have received ATO correspondence and would like help reviewing what it requires, <Link href="/contact">book a conversation with MS Accountants</Link>. Start with the type of request and the response date. The team can explain the next step for sharing your documents.</p>
 <p>General information only. Tax and legal outcomes depend on the facts, the applicable law and the documents involved. Obtain advice for your circumstances before acting.</p>

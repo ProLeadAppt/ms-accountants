@@ -22,6 +22,30 @@ export const sections = [
   { id: "sources", label: "Official sources" },
 ] as const;
 
+export const commonQuestions = [
+  {
+    question: "Does an ATO letter mean I have done something wrong?",
+    answer:
+      "Read what the letter actually says. A request for information asks for material to examine an issue; it should not be treated as a final conclusion about your position. If an assessment or decision has already been issued, review that document and its next steps separately.",
+  },
+  {
+    id: "response-deadline",
+    question: "How long do I have to respond?",
+    answer:
+      "Check the date in the letter or notice and confirm any uncertainty promptly. The relevant period depends on the request or decision. Do not assume a general online example gives you the right deadline.",
+  },
+  {
+    question: "Can my accountant respond for me?",
+    answer:
+      "An appropriately authorised adviser may help organise records and communicate with the ATO. Confirm the scope of that authority and whether anything still needs your own response, approval or attendance.",
+  },
+  {
+    question: "What should I bring to the first meeting?",
+    answer:
+      "The complete letter, its attachments, the response date, earlier correspondence and a short outline of the issue are a useful start. Ask for a secure way to provide the supporting records.",
+  },
+] as const;
+
 export const sources = [
   { title: "How to stay scam safe", href: "https://www.ato.gov.au/online-services/scams-cyber-safety-and-identity-protection/how-to-stay-scam-safe" },
   { title: "Our formal notice powers", href: "https://www.ato.gov.au/about-ato/commitments-and-reporting/information-and-privacy/information-management/our-approach-to-information-gathering/our-formal-notice-powers" },
@@ -47,6 +71,18 @@ export const articleGraph = {
         { "@type": "ListItem", position: 2, name: "Blog", item: `${site.url}/blog` },
         { "@type": "ListItem", position: 3, name: "ATO correspondence", item: `${site.url}${guide.path}` },
       ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${site.url}${guide.path}#faq`,
+      mainEntity: commonQuestions.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };

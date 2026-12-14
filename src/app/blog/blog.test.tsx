@@ -19,6 +19,7 @@ describe("blog routes", () => {
       expect(html).toContain(`href="#${id}"`);
     }
     expect(html).toContain('href="/services/tax-disputes-ato"');
+    expect(html).toContain('href="/services"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain("By MS Accountants");
     expect(html).toContain("General information only.");
@@ -30,7 +31,7 @@ describe("blog routes", () => {
     expect(graph["@graph"][0]).toMatchObject({
       "@type": "BlogPosting",
       headline: "What should you do if you receive an ATO audit letter?",
-      author: { "@type": "Person", "@id": "https://www.msaccountants.com.au/#sridaran", name: "Dr Maheswaran Sridaran" },
+      author: { "@type": "Organization", "@id": "https://www.msaccountants.com.au/#organization", name: "MS Accountants" },
       publisher: {
         "@type": "Organization",
         name: "MS Accountants",
@@ -46,7 +47,19 @@ describe("blog routes", () => {
     expect(graph["@graph"][0].citation).toHaveLength(4);
     expect(graph["@graph"][1]).toMatchObject({ "@type": "BreadcrumbList" });
     expect(graph["@graph"][1].itemListElement.map(({ name }: { name: string }) => name)).toEqual(["Home", "Blog", "ATO correspondence"]);
-    expect(html).not.toContain('"@type":"FAQPage"');
+    expect(graph["@graph"][0]["@type"]).toBe("BlogPosting");
+    const faq = graph["@graph"].find((node: { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }) => node["@type"] === "FAQPage");
+    if (!faq?.mainEntity) throw new Error("FAQ schema missing");
+    expect(faq.mainEntity.map((item: { name: string; acceptedAnswer: { text: string } }) => item.name)).toEqual([
+      "Does an ATO letter mean I have done something wrong?",
+      "How long do I have to respond?",
+      "Can my accountant respond for me?",
+      "What should I bring to the first meeting?",
+    ]);
+    for (const item of faq.mainEntity) {
+      expect(html).toContain(item.name);
+      expect(html).toContain(item.acceptedAnswer.text);
+    }
   });
 
   it("uses the article canonical, business author and approved release date", () => {

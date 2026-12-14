@@ -15,6 +15,7 @@ import { ServiceProof } from "@/components/proof/ServiceProof";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { services, getService } from "@/lib/services";
 import { serviceGraph } from "@/lib/schema";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 type Params = { slug: string };
 
@@ -58,6 +59,7 @@ export default async function ServiceDetailPage({
         eyebrow={service.flagship ? "Flagship service" : "Service"}
         titleSegments={[{ text: service.title }]}
         lede={service.tagline}
+        answer={<FirmAnswer className="text-base leading-relaxed text-[var(--muted)]" />}
       />
 
       {/* Editorial image band */}
@@ -71,7 +73,6 @@ export default async function ServiceDetailPage({
                     src={service.image}
                     alt={`${service.title} at MS Accountants.`}
                     fill
-                    priority
                     sizes="(min-width: 1280px) 1152px, 100vw"
                     className="object-cover"
                   />

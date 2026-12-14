@@ -33,7 +33,7 @@ export function HeroBackground() {
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       poster={HERO_STILL}
     >
       <source src={HERO_VIDEO} type="video/mp4" />

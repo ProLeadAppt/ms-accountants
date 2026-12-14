@@ -8,6 +8,7 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { ClientStoryCard } from "@/components/proof/ClientStoryCard";
 import { site } from "@/lib/site";
 import { getClientStory } from "@/lib/testimonials";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 const contactProof = getClientStory("dinah-eldridge")!;
 
@@ -28,6 +29,7 @@ export default function ContactPage() {
           { text: "start here.", em: true },
         ]}
         lede="Tell us what you are weighing up. You will be speaking with the director, not a call centre."
+        answer={<FirmAnswer className="text-base leading-relaxed text-[var(--muted)]" />}
       />
 
       <section className="scheme-cream py-20 lg:py-28">
@@ -39,12 +41,19 @@ export default function ContactPage() {
                 <EyebrowTag>Direct line</EyebrowTag>
                 <div className="mt-6 space-y-5">
                   <ContactItem label="Phone" value={site.contact.phone} href={site.contact.phoneHref} />
-                  <ContactItem label="Mobile" value={site.contact.mobile} href={site.contact.mobileHref} />
+                  <ContactItem label="Mobile (second contact)" value={site.contact.mobile} href={site.contact.mobileHref} />
                   <ContactItem label="Fax" value={site.contact.fax} />
                   <ContactItem label="Email" value={site.contact.email} href={site.contact.emailHref} />
                   <ContactItem label="Office" value={site.contact.officeAddress} />
                   <ContactItem label="Postal" value={site.contact.postalAddress} />
                 </div>
+                <iframe
+                  title={`Map of ${site.contact.officeAddress}`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(site.contact.officeAddress)}&z=16&output=embed`}
+                  className="mt-8 aspect-[4/3] w-full rounded-2xl border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
               <p className="max-w-sm text-[var(--muted)]">
                 {site.footerTrust}
