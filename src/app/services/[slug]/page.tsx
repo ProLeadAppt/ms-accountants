@@ -15,6 +15,7 @@ import { ServiceProof } from "@/components/proof/ServiceProof";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { services, getService } from "@/lib/services";
 import { serviceGraph } from "@/lib/schema";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 type Params = { slug: string };
 
@@ -58,6 +59,7 @@ export default async function ServiceDetailPage({
         eyebrow={service.flagship ? "Flagship service" : "Service"}
         titleSegments={[{ text: service.title }]}
         lede={service.tagline}
+        answer={<FirmAnswer className="text-base leading-relaxed text-[var(--muted)]" />}
       />
 
       {/* Editorial image band */}
@@ -71,7 +73,6 @@ export default async function ServiceDetailPage({
                     src={service.image}
                     alt={`${service.title} at MS Accountants.`}
                     fill
-                    priority
                     sizes="(min-width: 1280px) 1152px, 100vw"
                     className="object-cover"
                   />
@@ -99,6 +100,22 @@ export default async function ServiceDetailPage({
             )}
             {service.intro.map((para, i) => (
               <p key={i}>{para}</p>
+            ))}
+            {service.topics?.map((topic) => (
+              <div
+                key={topic.heading}
+                className="space-y-4 border-t border-[var(--hairline)] pt-8"
+              >
+                <h2 className="font-serif text-3xl leading-snug">{topic.heading}</h2>
+                {topic.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {topic.link ? (
+                  <TextLink href={topic.link.href} className="text-brand-red">
+                    {topic.link.label}
+                  </TextLink>
+                ) : null}
+              </div>
             ))}
           </Reveal>
         </Container>
@@ -144,6 +161,26 @@ export default async function ServiceDetailPage({
           )}
         </Container>
       </section>
+
+      {service.faqs && service.faqs.length > 0 ? (
+        <section className="scheme-cream py-20 lg:py-28" aria-labelledby={`${service.slug}-faqs`}>
+          <Container size="narrow">
+            <Reveal>
+              <h2 id={`${service.slug}-faqs`} className="font-serif text-3xl leading-snug text-espresso">
+                Common questions
+              </h2>
+              <div className="mt-10 space-y-8">
+                {service.faqs.map((faq) => (
+                  <div key={faq.question}>
+                    <h3 className="font-serif text-xl leading-snug text-espresso">{faq.question}</h3>
+                    <p className="mt-3 text-lg leading-relaxed text-clay">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+      ) : null}
 
       {/* Why us */}
       <section className="scheme-espresso-deep py-24 lg:py-32">

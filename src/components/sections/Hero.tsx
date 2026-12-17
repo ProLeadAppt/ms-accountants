@@ -5,6 +5,7 @@ import { HeroBackground } from "@/components/motion/HeroBackground";
 import { HeroTimeline } from "@/components/motion/HeroTimeline";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { directorProfile, site } from "@/lib/site";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 export function Hero() {
   return (
@@ -85,6 +86,11 @@ export function Hero() {
           </Container>
         </div>
       </HeroTimeline>
+      <div className="relative z-10 border-t border-cream/14">
+        <Container className="py-6">
+          <FirmAnswer className="max-w-3xl text-sm leading-relaxed text-cream/80 sm:text-base" />
+        </Container>
+      </div>
     </section>
   );
 }

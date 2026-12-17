@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       { source: "/what-we-do.html", destination: "/services", permanent: true },
       { source: "/how-to-find-us.html", destination: "/contact", permanent: true },
       { source: "/what-our-clients-say.html", destination: "/client-stories", permanent: true },
+      { source: "/index.php", destination: "/", permanent: true },
+      { source: "/terms-of-use.html", destination: "/", permanent: true },
+      { source: "/newsletter-1.html", destination: "/blog", permanent: true },
       ...nonCanonicalHostRedirects,
     ];
   },

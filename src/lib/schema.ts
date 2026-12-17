@@ -131,6 +131,13 @@ export const organizationSchema = {
       areaServed: "AU",
       availableLanguage: "en-AU",
     },
+    {
+      "@type": "ContactPoint",
+      contactType: "mobile",
+      telephone: site.contact.mobileE164,
+      areaServed: "AU",
+      availableLanguage: "en-AU",
+    },
   ],
   founder: { "@id": PRINCIPAL_ID },
   employee: { "@id": PRINCIPAL_ID },
@@ -164,9 +171,33 @@ export const rootGraph = {
   "@graph": [organizationSchema, websiteSchema, principalSchema],
 };
 
-/** Per-service graph: the Service itself plus its place in the hierarchy. */
+/**
+ * Question and answer text already rendered on the service page, in the
+ * same order: the answer block, then topic headings, then the FAQ list.
+ * FAQPage schema is built only from this list.
+ */
+export function visibleServiceFaqs(service: Service): { question: string; answer: string }[] {
+  const items: { question: string; answer: string }[] = [];
+  if (service.answer) {
+    items.push({ question: service.answer.question, answer: service.answer.body });
+  }
+  for (const topic of service.topics ?? []) {
+    items.push({ question: topic.heading, answer: topic.paragraphs.join(" ") });
+  }
+  for (const faq of service.faqs ?? []) {
+    items.push({ question: faq.question, answer: faq.answer });
+  }
+  return items;
+}
+
+/**
+ * Per-service graph: the Service itself plus its place in the hierarchy.
+ * FAQPage is added only when the page shows those questions, and the text
+ * is copied from the same fields the page renders.
+ */
 export function serviceGraph(service: Service) {
   const url = `${site.url}/services/${service.slug}`;
+  const faqs = visibleServiceFaqs(service);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -193,13 +224,31 @@ export function serviceGraph(service: Service) {
           { "@type": "ListItem", position: 3, name: service.title, item: url },
         ],
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage" as const,
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question" as const,
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer" as const,
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }
 
 /**
- * The one published guide. Author is the principal. Publisher is the firm.
- * dateModified is included only when a real modification date is supplied.
+ * The one published guide. BlogPosting is the Article type for this post,
+ * so a second Article entity is not added. The author is the firm, matching
+ * the visible byline. dateModified is included only when a real modification
+ * date is supplied.
  */
 export function blogPostingGraph(article: {
   headline: string;
@@ -221,9 +270,9 @@ export function blogPostingGraph(article: {
       "@id": pageUrl,
     },
     author: {
-      "@type": "Person" as const,
-      "@id": PRINCIPAL_ID,
-      name: "Dr Maheswaran Sridaran",
+      "@type": "Organization" as const,
+      "@id": ORGANIZATION_ID,
+      name: site.name,
     },
     publisher: {
       "@type": "Organization" as const,
