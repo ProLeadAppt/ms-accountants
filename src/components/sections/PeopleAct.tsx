@@ -38,6 +38,8 @@ export function PeopleAct() {
                 src={PRINCIPAL_PORTRAIT_IMAGE}
                 alt={PRINCIPAL_PORTRAIT_ALT}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(min-width: 1024px) 44vw, 100vw"
                 className="object-cover"
               />
@@ -108,6 +110,8 @@ export function PeopleAct() {
                   src={member.photo ?? craftTileFor(i)}
                   alt={member.photo ? `${member.name}, ${member.role}` : ""}
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="(min-width: 1024px) 18vw, 45vw"
                   className={member.photo ? "object-cover object-top" : "object-cover"}
                 />

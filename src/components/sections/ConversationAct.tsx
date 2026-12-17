@@ -50,6 +50,8 @@ export function ConversationAct() {
                 src="/generated/chess4-1.jpg"
                 alt="A considered move, played slowly and deliberately."
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(min-width: 1024px) 44vw, 100vw"
                 className="object-cover"
               />
