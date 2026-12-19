@@ -11,6 +11,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ClientVoicesBand } from "@/components/proof/ClientVoicesBand";
 import { services } from "@/lib/services";
 import { servicesPageDescription } from "@/lib/site";
+import { servicesIndexGraph } from "@/lib/schema";
 import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 export const metadata: Metadata = withPageSocial({
@@ -30,6 +31,10 @@ const ICONS: Record<string, IconName> = {
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesIndexGraph()) }}
+      />
       <PageHero
         eyebrow="Services"
         titleSegments={[
