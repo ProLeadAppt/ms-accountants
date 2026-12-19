@@ -23,8 +23,8 @@ describe("approved blog discovery", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(12);
     expect(entries.slice(10)).toEqual([
-      { url: "https://www.msaccountants.com.au/blog", changeFrequency: "monthly", priority: 0.7 },
-      { url: "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter", changeFrequency: "monthly", priority: 0.7 },
+      { url: "https://www.msaccountants.com.au/blog", lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.7 },
+      { url: "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter", lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.7 },
     ]);
   });
 
