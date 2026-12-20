@@ -203,7 +203,21 @@ export default async function ServiceDetailPage({
             <p className="eyebrow">A practical starting point</p>
             <h2 className="mt-4 font-serif text-3xl leading-snug">Received an ATO letter?</h2>
             <p className="mt-4 leading-relaxed">Read our general guide to checking the request, gathering records and understanding your next step.</p>
-            <TextLink href="/blog/what-to-do-ato-audit-letter" className="mt-6 text-brand-red">What to do when ATO correspondence arrives</TextLink>
+            <div className="mt-6 flex flex-col items-start gap-3">
+              <TextLink href="/blog/what-to-do-ato-audit-letter" className="text-brand-red">What to do when ATO correspondence arrives</TextLink>
+              <TextLink href="/blog/ato-tax-disputes-and-objections" className="text-brand-red">ATO tax disputes and objections guide</TextLink>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {service.slug === "self-managed-super" && (
+        <section className="scheme-sand py-12">
+          <Container size="narrow">
+            <p className="eyebrow">A practical starting point</p>
+            <h2 className="mt-4 font-serif text-3xl leading-snug">Need a general SMSF overview?</h2>
+            <p className="mt-4 leading-relaxed">Read our general guide to setup, trustee duties, annual compliance and the independent audit.</p>
+            <TextLink href="/blog/smsf-setup-compliance-and-audit" className="mt-6 text-brand-red">SMSF setup, compliance and audit guide</TextLink>
           </Container>
         </section>
       )}

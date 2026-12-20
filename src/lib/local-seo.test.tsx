@@ -69,6 +69,8 @@ describe("local facts and llms.txt", () => {
     expect(file).toContain(site.contact.email);
     expect(file).toContain("https://www.msaccountants.com.au/services/tax-advisory-planning");
     expect(file).toContain("https://www.msaccountants.com.au/services/self-managed-super");
+    expect(file).toContain("https://www.msaccountants.com.au/blog/ato-tax-disputes-and-objections");
+    expect(file).toContain("https://www.msaccountants.com.au/blog/smsf-setup-compliance-and-audit");
     expect(file).not.toMatch(banned);
     expect(file).not.toMatch(longDash);
     expect(file).not.toMatch(/opening hours|Monday|10am|sameAs/i);
