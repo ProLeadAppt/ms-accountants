@@ -93,7 +93,7 @@ describe("local facts and llms.txt", () => {
 describe("homepage and services FAQs", () => {
   it("shows homepage questions and matching FAQPage schema from published facts", () => {
     const html = renderToStaticMarkup(<HomePage />);
-    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<wbr\/>/g, "");
     expect(visible).toContain("What should you know about MS Accountants?");
     expect(visible).toContain("What services does");
     expect(visible).toContain("How does an engagement");
