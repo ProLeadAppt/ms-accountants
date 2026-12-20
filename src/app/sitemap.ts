@@ -5,14 +5,15 @@ import { services, site } from "@/lib/site";
  * lastModified dates are the last significant content or structured-data
  * change for that URL, taken from git history. They are not build timestamps.
  *
+ * 2026-12-20: Wave 2 added homepage and services FAQs plus matching FAQPage markup.
  * 2026-12-14: local SEO and AI-answer drafts (#30) changed home, about,
  * services, contact, the five service pages, and both blog URLs.
  * 2026-12-04: the approved Rachel Jane Harvey reference updated client stories.
  */
 const LAST_MODIFIED = {
-  home: "2026-12-14",
+  home: "2026-12-20",
   about: "2026-12-14",
-  services: "2026-12-14",
+  services: "2026-12-20",
   clientStories: "2026-12-04",
   contact: "2026-12-14",
   service: "2026-12-14",
