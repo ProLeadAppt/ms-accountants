@@ -34,8 +34,8 @@ describe("client testimonial proof corpus", () => {
     expect(kanini.chapter).toBe("entity-establishment");
     expect(getClientStoriesForService("tax-compliance-returns").map(s => s.id)).toContain("poomahal-kumar");
   });
-  it("contains the 28 approved references with unique IDs", () => {
-    expect(clientStories).toHaveLength(28);
+  it("contains the 30 approved references with unique IDs", () => {
+    expect(clientStories).toHaveLength(30);
     expect(new Set(clientStories.map((story) => story.id)).size).toBe(clientStories.length);
     expect(getClientStory("ken-su")?.name).toBe("Ms Jian He Su (Ken)");
   });
@@ -94,6 +94,36 @@ describe("client testimonial proof corpus", () => {
     expect(JSON.stringify(clientStoriesGraph(clientStories))).toContain("Client reference from Ms Rachel Jane Harvey");
   });
 
+  it("publishes Iynkaran Maheswaran's exact approved long-view reference", () => {
+    const iynkaran = getClientStory("iynkaran-maheswaran")!;
+    expect(iynkaran).toMatchObject({ name: "Iynkaran Maheswaran", location: "Sydney", date: "December 2026", chapter: "long-view", serviceSlugs: [] });
+    expect(iynkaran.fullQuote).toBe(approvedBodies["iynkaran-maheswaran"]);
+    expect(iynkaran.role).toBeUndefined();
+    expect(iynkaran.company).toBeUndefined();
+    expect(featuredStoryIds).not.toContain(iynkaran.id);
+    expect(JSON.stringify(clientStoriesGraph(clientStories))).toContain("Client reference from Iynkaran Maheswaran");
+    expect(storyChapters.find((chapter) => chapter.id === "long-view")?.storyIds.at(-1)).toBe(iynkaran.id);
+  });
+
+  it("publishes Leo Carr's exact approved reference with his supplied role", () => {
+    const leo = getClientStory("leo-carr")!;
+    expect(leo).toMatchObject({
+      name: "Leo Carr",
+      role: "Founder and director of ABZ Investments Pty Ltd",
+      location: "Sydney",
+      date: "December 2026",
+      chapter: "difficult-matters",
+      serviceSlugs: [],
+    });
+    expect(leo.fullQuote).toBe(approvedBodies["leo-carr"]);
+    expect(leo.fullQuote).toContain("28 years ago");
+    expect(leo.fullQuote).toContain("Sridaran’s dedication");
+    expect(leo.fullQuote).toContain("accountants—apart from Sridaran, and his firm, MS Accountants—that I will choose");
+    expect(leo.company).toBeUndefined();
+    expect(featuredStoryIds).not.toContain(leo.id);
+    expect(JSON.stringify(clientStoriesGraph(clientStories))).toContain("Client reference from Leo Carr");
+  });
+
   it("publishes P Rogers in Chapter 01 with approved attribution and no extra identifiers", () => {
     const rogers = getClientStory("p-rogers")!;
     expect(rogers).toMatchObject({ name: "P Rogers", location: "NSW", date: "23 November 2026", chapter: "difficult-matters", serviceSlugs: [] });
@@ -102,8 +132,9 @@ describe("client testimonial proof corpus", () => {
     expect(rogers.company).toBeUndefined();
     expect(featuredStoryIds).not.toContain(rogers.id);
     const chapter = storyChapters.find(c => c.id === "difficult-matters")!;
-    expect(chapter.storyIds).toHaveLength(7);
-    expect(chapter.storyIds.at(-1)).toBe(rogers.id);
+    expect(chapter.storyIds).toHaveLength(8);
+    expect(chapter.storyIds.at(-1)).toBe("leo-carr");
+    expect(chapter.storyIds).toContain(rogers.id);
     const graph = JSON.stringify(clientStoriesGraph(clientStories));
     expect(graph).toContain("Client reference from P Rogers");
   });
