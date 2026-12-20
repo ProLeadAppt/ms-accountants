@@ -10,9 +10,10 @@ import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ClientVoicesBand } from "@/components/proof/ClientVoicesBand";
 import { services } from "@/lib/services";
-import { servicesPageDescription } from "@/lib/site";
-import { servicesIndexGraph } from "@/lib/schema";
+import { servicesFaqs, servicesPageDescription } from "@/lib/site";
+import { faqPageGraph, servicesIndexGraph } from "@/lib/schema";
 import { FirmAnswer } from "@/components/sections/FirmAnswer";
+import { FaqSection } from "@/components/sections/FaqSection";
 
 export const metadata: Metadata = withPageSocial({
   title: "Services",
@@ -33,7 +34,12 @@ export default function ServicesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesIndexGraph()) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [...servicesIndexGraph()["@graph"], ...faqPageGraph("/services", servicesFaqs)["@graph"]],
+          }).replace(/</g, "\\u003c"),
+        }}
       />
       <PageHero
         eyebrow="Services"
@@ -48,6 +54,9 @@ export default function ServicesPage() {
 
       <section className="scheme-cream py-20 lg:py-28">
         <Container>
+          <h2 className="mb-12 max-w-3xl font-serif text-3xl leading-snug text-espresso sm:text-4xl">
+            What services does MS Accountants offer?
+          </h2>
           <Stagger className="grid gap-px overflow-hidden rounded-2xl border border-[var(--hairline)]">
             {services.map((s, i) => (
               <article
@@ -67,7 +76,7 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h2 className="font-serif text-2xl leading-tight sm:text-[1.9rem]">
+                    <h3 className="font-serif text-2xl leading-tight sm:text-[1.9rem]">
                       <Link
                         href={`/services/${s.slug}`}
                         className="transition-colors duration-300 group-hover:text-brand-red"
@@ -80,7 +89,7 @@ export default function ServicesPage() {
                           Flagship
                         </span>
                       )}
-                    </h2>
+                    </h3>
                     <p className="mt-2 font-serif text-lg italic text-clay">
                       {s.tagline}
                     </p>
@@ -115,6 +124,13 @@ export default function ServicesPage() {
           </Reveal>
         </Container>
       </section>
+
+      <FaqSection
+        id="services-faqs"
+        heading="Which questions come up about these services?"
+        faqs={servicesFaqs}
+        scheme="paper"
+      />
 
       <ClientVoicesBand
         eyebrow="Across the work"

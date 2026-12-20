@@ -22,7 +22,7 @@
  *   {url}#website       the site
  *   {url}#sridaran      the principal (Person)
  */
-import { site, services, type Service } from "./site";
+import { site, services, type Service, type ServiceFaq } from "./site";
 import type { ClientStory } from "./testimonials";
 
 export const ORGANIZATION_ID = `${site.url}/#organization`;
@@ -290,6 +290,31 @@ export function serviceGraph(service: Service) {
             },
           ]
         : []),
+    ],
+  };
+}
+
+/**
+ * FAQPage markup copied from the questions already rendered on the page.
+ * The homepage uses the site origin. Other pages use their canonical path.
+ */
+export function faqPageGraph(path: "" | "/services", faqs: readonly ServiceFaq[]) {
+  const url = path === "" ? site.url : `${site.url}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage" as const,
+        "@id": `${url}#faq`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question" as const,
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer" as const,
+            text: item.answer,
+          },
+        })),
+      },
     ],
   };
 }

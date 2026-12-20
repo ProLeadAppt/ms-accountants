@@ -122,6 +122,7 @@ describe("service page schema", () => {
     const html = renderToStaticMarkup(<ServicesPage />);
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('"@type":"Service"');
+    expect(html).toContain('"@type":"FAQPage"');
     expect(html).not.toMatch(GBP_OR_MAPS);
   });
 });

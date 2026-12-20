@@ -18,6 +18,10 @@ These facts are copied from the pages on https://www.msaccountants.com.au/. The 
 - Email: m.sridaran@msaccountants.com.au
 - Area named on the site: Sydney, New South Wales, Australia
 
+## Full facts
+
+- [llms-full.txt](https://www.msaccountants.com.au/llms-full.txt): Entity, service and contact coverage copied from the published pages.
+
 ## Pages
 
 - [Home](https://www.msaccountants.com.au/)

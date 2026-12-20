@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // MS Accountants, site configuration & content
-// Source of truth: WEBSITE-COPY-AND-BUILD-SPEC.md (§3–§10).
+// Source of truth: WEBSITE-COPY-AND-BUILD-SPEC.md (sections 3 to 10).
 // [[PLACEHOLDER]] = real-world fact to be supplied by the client (spec §9).
 // ---------------------------------------------------------------------------
 
@@ -48,6 +48,82 @@ export const site = {
  * Existing claim sentences are left as they are.
  */
 export const firmAnswer = `${site.name} is a tax and accounting firm in ${site.contact.officeAddressParts.addressLocality}, Sydney. Dr Maheswaran Sridaran leads the firm. The work covers tax planning, tax disputes, tax returns, business advice and self-managed super funds. Call ${site.contact.phone}. The mobile number ${site.contact.mobile} is a second way to call. The office is ${site.contact.officeAddress}.`;
+
+/**
+ * Homepage questions. Answers reuse facts already published on the site.
+ * FAQPage schema is built only from this list, and only on the homepage.
+ */
+export const homeFaqs = [
+  {
+    question: "What is MS Accountants?",
+    answer: firmAnswer,
+  },
+  {
+    question: "Who leads MS Accountants?",
+    answer:
+      "Dr Maheswaran Sridaran leads the firm. He is a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
+  },
+  {
+    question: "What work does MS Accountants do?",
+    answer:
+      "The work covers tax planning, tax disputes, tax returns, business advice and self-managed super funds.",
+  },
+  {
+    question: "Where is the MS Accountants office?",
+    answer: `The office is ${site.contact.officeAddress}.`,
+  },
+  {
+    question: "How can I contact MS Accountants?",
+    answer: `Call ${site.contact.phone}. The mobile number ${site.contact.mobile} is a second way to call. You can also email ${site.contact.email}.`,
+  },
+  {
+    question: "Who reviews the work at MS Accountants?",
+    answer:
+      "The team prepares the work. Dr Sridaran personally reviews the quality on every engagement.",
+  },
+] as const;
+
+/**
+ * Services index questions. Answers reuse the published service list and
+ * the existing review line. FAQPage schema is built only from this list.
+ */
+export const servicesFaqs = [
+  {
+    question: "What services does MS Accountants offer?",
+    answer:
+      "Tax Advisory and Planning; Tax Disputes, Investigations and Litigation; Tax Compliance and Returns; Business and CFO Advisory; and Self-Managed Super.",
+  },
+  {
+    question: "What does tax advisory and planning cover?",
+    answer:
+      "The hard questions: capital gains, restructures, succession, transaction tax. Studied to doctoral level, applied to your situation.",
+  },
+  {
+    question: "What does tax disputes work cover?",
+    answer:
+      "Audits, complex investigations, litigation. Your accountant is also a lawyer, so your case is argued by someone qualified to run it all the way.",
+  },
+  {
+    question: "What does tax compliance and returns cover?",
+    answer:
+      "Every return, every obligation, handled accurately and on time. The published list includes income tax returns, BAS, IAS, FBT, GST, payroll tax, land tax and workers compensation insurance declarations.",
+  },
+  {
+    question: "What does business and CFO advisory include?",
+    answer:
+      "Outsourced CFO support, due diligence before an acquisition, financial statements and forecasts, and the accounting treatment of a transaction. Dr Sridaran reviews the work.",
+  },
+  {
+    question: "What SMSF work does MS Accountants handle?",
+    answer:
+      "MS Accountants helps with self-managed superannuation fund compliance, including contributions, pensions, records, lodgements and tax positions. The service focuses on the fund accounting and compliance obligations rather than investment recommendations.",
+  },
+  {
+    question: "Who reviews each engagement?",
+    answer:
+      "Every engagement passes under Dr Sridaran personally, a chartered accountant who is also a lawyer that specialises in Australian tax law.",
+  },
+] as const;
 
 export const directorProfile = {
   homeCredential:

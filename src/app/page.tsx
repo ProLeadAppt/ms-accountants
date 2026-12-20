@@ -7,12 +7,21 @@ import { PeopleAct } from "@/components/sections/PeopleAct";
 import { ProofAct } from "@/components/sections/ProofAct";
 import { HowRail } from "@/components/sections/HowRail";
 import { ConversationAct } from "@/components/sections/ConversationAct";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { homeFaqs } from "@/lib/site";
+import { faqPageGraph } from "@/lib/schema";
 
 // Seven acts: hook → thesis → the work → the people → proof → how → act.
 // Scheme rhythm: dark → cream → paper → cream → dark → paper → red.
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqPageGraph("", homeFaqs)).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero />
       <ClientProofRail />
       <Statement />
@@ -21,6 +30,12 @@ export default function HomePage() {
       <PeopleAct />
       <ProofAct />
       <HowRail />
+      <FaqSection
+        id="home-faqs"
+        heading="What should you know about MS Accountants?"
+        faqs={homeFaqs}
+        scheme="paper"
+      />
       <ConversationAct />
     </>
   );
