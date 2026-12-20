@@ -118,9 +118,17 @@ export default function ServicesPage() {
               about the question in front of you, and the right service follows
               from there.
             </p>
-            <TextLink href="/blog/what-to-do-ato-audit-letter" className="mt-6 text-brand-red">
-              What to do when ATO correspondence arrives
-            </TextLink>
+            <div className="mt-6 flex flex-col items-start gap-3">
+              <TextLink href="/blog/what-to-do-ato-audit-letter" className="text-brand-red">
+                What to do when ATO correspondence arrives
+              </TextLink>
+              <TextLink href="/blog/ato-tax-disputes-and-objections" className="text-brand-red">
+                ATO tax disputes and objections guide
+              </TextLink>
+              <TextLink href="/blog/smsf-setup-compliance-and-audit" className="text-brand-red">
+                SMSF setup, compliance and audit guide
+              </TextLink>
+            </div>
           </Reveal>
         </Container>
       </section>

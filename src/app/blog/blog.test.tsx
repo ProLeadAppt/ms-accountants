@@ -8,6 +8,8 @@ describe("blog routes", () => {
     expect(blogMetadata.alternates?.canonical).toBe("/blog");
     const html = renderToStaticMarkup(<BlogPage />);
     expect(html).toContain('href="/blog/what-to-do-ato-audit-letter"');
+    expect(html).toContain('href="/blog/ato-tax-disputes-and-objections"');
+    expect(html).toContain('href="/blog/smsf-setup-compliance-and-audit"');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
   });
 

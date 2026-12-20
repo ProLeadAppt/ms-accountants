@@ -56,6 +56,8 @@ Services index: https://www.msaccountants.com.au/services
 - [Contact](https://www.msaccountants.com.au/contact)
 - [Blog](https://www.msaccountants.com.au/blog)
 - [What should you do if you receive an ATO audit letter?](https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter): Published 12 October 2026 by MS Accountants. Check the contact, understand the request and organise your records before responding.
+- [How do ATO tax disputes and objections work in Australia?](https://www.msaccountants.com.au/blog/ato-tax-disputes-and-objections): Published 20 December 2026 by MS Accountants. General information on ATO disputes, objections, time limits and review options for readers in Sydney.
+- [How do SMSF setup, compliance and audit work in Australia?](https://www.msaccountants.com.au/blog/smsf-setup-compliance-and-audit): Published 20 December 2026 by MS Accountants. General information on SMSF setup, trustee compliance and the annual independent audit.
 
 ## People named on the About page
 

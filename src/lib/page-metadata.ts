@@ -29,7 +29,7 @@ const searchDescriptions: Readonly<Record<string, string>> = {
   "/client-stories": "See what clients say about MS Accountants. Attributed references cover long-term advice, ATO reviews, audit, tax compliance and business advice.",
   "/about": "Chartered accountant, lawyer, registered tax agent. Dr Maheswaran Sridaran has a PhD in Australian tax law and leads MS Accountants in North Strathfield.",
   "/contact": "Speak with Dr Sridaran at MS Accountants in Sydney about your tax or accounting matter. Find our phone, email and North Strathfield office details.",
-  "/blog": "Read practical tax guides from MS Accountants in Sydney, including what to check when you receive ATO correspondence and how to gather records.",
+  "/blog": "Read practical tax guides from MS Accountants in Sydney, including ATO correspondence, tax disputes and SMSF setup, compliance and audit.",
   "/services/tax-disputes-ato": "Get help with ATO audits, investigations, objections, appeals and tax litigation from MS Accountants, led by a chartered accountant and lawyer.",
   "/services/business-cfo-advisory": "Explore outsourced CFO support, due diligence, financial forecasts and loan finance support for corporate clients at MS Accountants in Sydney.",
   "/services/self-managed-super": "MS Accountants in Sydney helps with self-managed superannuation fund compliance, including contributions, pensions, records and lodgements.",

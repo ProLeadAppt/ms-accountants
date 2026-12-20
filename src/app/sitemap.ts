@@ -5,7 +5,8 @@ import { services, site } from "@/lib/site";
  * lastModified dates are the last significant content or structured-data
  * change for that URL, taken from git history. They are not build timestamps.
  *
- * 2026-12-20: Wave 2 added homepage and services FAQs plus matching FAQPage markup.
+ * 2026-12-20: Wave 3 added ATO disputes and SMSF answer hubs, and Wave 2
+ * added homepage and services FAQs plus matching FAQPage markup.
  * 2026-12-14: local SEO and AI-answer drafts (#30) changed home, about,
  * services, contact, the five service pages, and both blog URLs.
  * 2026-12-04: the approved Rachel Jane Harvey reference updated client stories.
@@ -17,8 +18,9 @@ const LAST_MODIFIED = {
   clientStories: "2026-12-04",
   contact: "2026-12-14",
   service: "2026-12-14",
-  blog: "2026-12-14",
+  blog: "2026-12-20",
   article: "2026-12-14",
+  hub: "2026-12-20",
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -45,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogRoutes = [
     { path: "/blog", lastModified: LAST_MODIFIED.blog },
     { path: "/blog/what-to-do-ato-audit-letter", lastModified: LAST_MODIFIED.article },
+    { path: "/blog/ato-tax-disputes-and-objections", lastModified: LAST_MODIFIED.hub },
+    { path: "/blog/smsf-setup-compliance-and-audit", lastModified: LAST_MODIFIED.hub },
   ].map(({ path, lastModified }) => ({
     url: `${site.url}${path}`,
     lastModified,
