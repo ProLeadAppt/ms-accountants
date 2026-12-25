@@ -398,5 +398,48 @@
     "useLogo": false,
     "sourceType": "client-reference",
     "source": "P Rogers approved third draft - 23 November 2026"
+  },
+  {
+    "id": "rachel-jane-harvey",
+    "name": "Ms Rachel Jane Harvey",
+    "location": "Sydney",
+    "date": "28 July 2026",
+    "fullQuote": "MS Accountants, which is Sridaran’s professional services firm, has been my accountants for at least three consecutive years up to now. I have always found Sridaran and his team at MS Accountants to be people who are easily approachable, responsible, professional, and reliable.",
+    "excerpt": "I have always found Sridaran and his team at MS Accountants to be people who are easily approachable, responsible, professional, and reliable.",
+    "chapter": "personal-accounting-advice",
+    "serviceSlugs": [],
+    "approvalStatus": "approved",
+    "useLogo": false,
+    "sourceType": "client-reference",
+    "source": "MS Accountants_Our firm's website_References from clients_Rachel Jane Harvey_27 July 2026.docx"
+  },
+  {
+    "id": "iynkaran-maheswaran",
+    "name": "Iynkaran Maheswaran",
+    "location": "Sydney",
+    "date": "December 2026",
+    "fullQuote": "For well over a dozen consecutive years to date, Sridaran, and his firm, MS Accountants, have served me as my accountants, a period over which Sridaran has become not only my professional advisor, but also a very good friend of mine in whom I have developed a very high degree of confidence that I can seek counsel on most things with a monetary dimension that I encounter, either in my professional life or in my personal life. Sridaran has always discharged that role with a very high degree of responsibility, as he is a professional with a remarkable depth and breadth of expertise. I will always recommend Sridaran, and his firm, MS Accountants, without any hesitation.",
+    "excerpt": "I will always recommend Sridaran, and his firm, MS Accountants, without any hesitation.",
+    "chapter": "long-view",
+    "serviceSlugs": [],
+    "approvalStatus": "approved",
+    "useLogo": false,
+    "sourceType": "client-reference",
+    "source": "Iynkaran Maheswaran approved client reference - December 2026"
+  },
+  {
+    "id": "leo-carr",
+    "name": "Leo Carr",
+    "role": "Founder and director of ABZ Investments Pty Ltd",
+    "location": "Sydney",
+    "date": "December 2026",
+    "fullQuote": "I have known Sridaran, as an acquaintance, from around the time he first arrived in Australia, in late 1998, 28 years ago, and then, in a close professional capacity, as I was chiefly responsible for assisting Sridaran with everything to do with technology when he first established his firm, MS Accountants, in early 2010, 16 years ago, until I chose a slightly different path in my professional career about eight or so years ago. Even at that early stage of his firm, I was impressed with Sridaran’s dedication to manage his firm at a high professional standard through a high degree of diligence on his part, an impression of mine which made me engage Sridaran, and his firm, MS Accountants, early this year (in 2026), as the accountants of my professional services firm, especially as there was a pressing need to address a potentially significant tax problem that my professional services had encountered, a problem which Sridaran addressed, and resolved, with his customary thoroughness and promptness. I have also found Sridaran’s team at his firm, MS Accountants, to consist of professionals with whom I can easily and efficiently work with. At this stage, I cannot think of any other accountants—apart from Sridaran, and his firm, MS Accountants—that I will choose to serve my professional services firm.",
+    "excerpt": "At this stage, I cannot think of any other accountants—apart from Sridaran, and his firm, MS Accountants—that I will choose to serve my professional services firm.",
+    "chapter": "difficult-matters",
+    "serviceSlugs": [],
+    "approvalStatus": "approved",
+    "useLogo": false,
+    "sourceType": "client-reference",
+    "source": "Leo Carr approved client reference - December 2026"
   }
 ]

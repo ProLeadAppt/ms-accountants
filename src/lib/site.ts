@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // MS Accountants, site configuration & content
-// Source of truth: WEBSITE-COPY-AND-BUILD-SPEC.md (§3–§10).
+// Source of truth: WEBSITE-COPY-AND-BUILD-SPEC.md (sections 3 to 10).
 // [[PLACEHOLDER]] = real-world fact to be supplied by the client (spec §9).
 // ---------------------------------------------------------------------------
 
@@ -41,6 +41,89 @@ export const site = {
     mobileE164: "+61410588536",
   },
 } as const;
+
+/**
+ * Plain who, what, where and how to contact. Built only from facts already
+ * on the site. The phone is the main number. The mobile is a second contact.
+ * Existing claim sentences are left as they are.
+ */
+export const firmAnswer = `${site.name} is a tax and accounting firm in ${site.contact.officeAddressParts.addressLocality}, Sydney. Dr Maheswaran Sridaran leads the firm. The work covers tax planning, tax disputes, tax returns, business advice and self-managed super funds. Call ${site.contact.phone}. The mobile number ${site.contact.mobile} is a second way to call. The office is ${site.contact.officeAddress}.`;
+
+/**
+ * Homepage questions. Answers reuse facts already published on the site.
+ * FAQPage schema is built only from this list, and only on the homepage.
+ */
+export const homeFaqs = [
+  {
+    question: "What is MS Accountants?",
+    answer: firmAnswer,
+  },
+  {
+    question: "Who leads MS Accountants?",
+    answer:
+      "Dr Maheswaran Sridaran leads the firm. He is a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
+  },
+  {
+    question: "What work does MS Accountants do?",
+    answer:
+      "The work covers tax planning, tax disputes, tax returns, business advice and self-managed super funds.",
+  },
+  {
+    question: "Where is the MS Accountants office?",
+    answer: `The office is ${site.contact.officeAddress}.`,
+  },
+  {
+    question: "How can I contact MS Accountants?",
+    answer: `Call ${site.contact.phone}. The mobile number ${site.contact.mobile} is a second way to call. You can also email ${site.contact.email}.`,
+  },
+  {
+    question: "Who reviews the work at MS Accountants?",
+    answer:
+      "The team prepares the work. Dr Sridaran personally reviews the quality on every engagement.",
+  },
+] as const;
+
+/**
+ * Services index questions. Answers reuse the published service list and
+ * the existing review line. FAQPage schema is built only from this list.
+ */
+export const servicesFaqs = [
+  {
+    question: "What services does MS Accountants offer?",
+    answer:
+      "Tax Advisory and Planning; Tax Disputes, Investigations and Litigation; Tax Compliance and Returns; Business and CFO Advisory; and Self-Managed Super.",
+  },
+  {
+    question: "What does tax advisory and planning cover?",
+    answer:
+      "The hard questions: capital gains, restructures, succession, transaction tax. Studied to doctoral level, applied to your situation.",
+  },
+  {
+    question: "What does tax disputes work cover?",
+    answer:
+      "Audits, complex investigations, litigation. Your accountant is also a lawyer, so your case is argued by someone qualified to run it all the way.",
+  },
+  {
+    question: "What does tax compliance and returns cover?",
+    answer:
+      "Every return, every obligation, handled accurately and on time. The published list includes income tax returns, BAS, IAS, FBT, GST, payroll tax, land tax and workers compensation insurance declarations.",
+  },
+  {
+    question: "What does business and CFO advisory include?",
+    answer:
+      "Outsourced CFO support, due diligence before an acquisition, financial statements and forecasts, and the accounting treatment of a transaction. Dr Sridaran reviews the work.",
+  },
+  {
+    question: "What SMSF work does MS Accountants handle?",
+    answer:
+      "MS Accountants helps with self-managed superannuation fund compliance, including contributions, pensions, records, lodgements and tax positions. The service focuses on the fund accounting and compliance obligations rather than investment recommendations.",
+  },
+  {
+    question: "Who reviews each engagement?",
+    answer:
+      "Every engagement passes under Dr Sridaran personally, a chartered accountant who is also a lawyer that specialises in Australian tax law.",
+  },
+] as const;
 
 export const directorProfile = {
   homeCredential:
@@ -164,6 +247,22 @@ export const credentialCards = [
 
 export type HelpItem = { term: string; desc: string } | string;
 
+/** Answer-first section rendered on the service page. Descriptive only. */
+export type ServiceTopic = {
+  heading: string;
+  paragraphs: readonly string[];
+  link?: { href: string; label: string };
+};
+
+/**
+ * Visible question and answer. FAQPage schema is built only from this list,
+ * and only on pages that render it.
+ */
+export type ServiceFaq = {
+  question: string;
+  answer: string;
+};
+
 export type Service = {
   slug: string;
   navTitle: string;
@@ -174,6 +273,8 @@ export type Service = {
   tagline: string;
   intro: string[];
   answer?: { question: string; body: string; link: { href: string; label: string } };
+  topics?: readonly ServiceTopic[];
+  faqs?: readonly ServiceFaq[];
   helpHeading: string;
   help: HelpItem[];
   note?: string;
@@ -203,6 +304,18 @@ export const services: Service[] = [
       body: "Seek advice before committing to a major sale, restructure or succession decision so the tax implications can be considered as part of the planning process.",
       link: { href: "/about", label: "Meet Dr Sridaran" },
     },
+    // Draft for Sri: a standalone capital gains section. It restates the
+    // capital gains work already listed below, and the thesis and book
+    // already published on this site. No concession is named.
+    topics: [
+      {
+        heading: "How does the firm assist with capital gains tax?",
+        paragraphs: [
+          "When a sale, restructure or succession raises a capital gains question, the firm reads the proposed transaction and sets out the issues it can see in the documents, before you commit.",
+          "Dr Sridaran's doctoral thesis examined how Australia taxes capital gains. His book asked whether it taxes them fairly. That background informs the explanation. The firm does not promise a concession, a smaller gain, or any particular tax result.",
+        ],
+      },
+    ],
     helpHeading: "What we help with",
     help: [
       {
@@ -240,6 +353,36 @@ export const services: Service[] = [
     intro: [
       "An audit. A complex investigation. A disputed assessment you need to fight, and may have to litigate. These are the moments where it pays to have someone who knows the law cold and is qualified to argue your case all the way, not hand you off to a barrister at the first sign of a courtroom.",
       "Dr Maheswaran Sridaran is a chartered accountant and a lawyer. He taught Australian tax law and commercial law at Macquarie University and led a national tax practice before founding MS Accountants. He does not just know the rules; he understands the reasoning behind them, and where that reasoning is weaker than it looks. Because he is qualified on both sides, your matter can go from the first audit query to the courtroom in the same hands. He has represented clients in tax disputes before the Administrative Appeals Tribunal and, with leave, the New South Wales District Court. That is what it takes to push back on the tax authorities and be taken seriously.",
+    ],
+    // Draft for Sri. Audits and objections restate help items already on
+    // this page. Tax debt conversations are not in that list and need
+    // confirmation before this wording is treated as published scope.
+    topics: [
+      {
+        heading: "How does the firm assist with an ATO audit?",
+        paragraphs: [
+          "The firm reads the letter with you, lists the records it asks for, and manages the correspondence while the matter is open. Dr Maheswaran Sridaran, a chartered accountant and a lawyer, reviews the file.",
+          "The firm does not predict what the ATO will decide. A general guide to checking the request and gathering records is linked below.",
+        ],
+        link: {
+          href: "/blog/what-to-do-ato-audit-letter",
+          label: "What to do when ATO correspondence arrives",
+        },
+      },
+      {
+        heading: "How does the firm assist with an objection?",
+        paragraphs: [
+          "The firm reads the assessment, assembles the records and explanations, and prepares the objection for lodgement. It then manages the correspondence that follows.",
+          "The firm discusses the document with you before anything is lodged. It does not promise that an objection will change the assessment.",
+        ],
+      },
+      {
+        heading: "How does the firm assist with a tax debt conversation?",
+        paragraphs: [
+          "When correspondence is about an amount owed, the firm helps you read the notice, set the figures out clearly, and prepare for a conversation with the ATO about that debt.",
+          "The firm does not agree payment terms for you, and it does not promise that the ATO will accept a proposal. Any agreement is the ATO's decision.",
+        ],
+      },
     ],
     helpHeading: "What we help with",
     help: [
@@ -303,7 +446,24 @@ export const services: Service[] = [
     tagline: "An in-house CFO's judgement, without the headcount.",
     intro: [
       "Growing businesses hit a point where they need senior financial thinking, someone to weigh a major decision, scrutinise an acquisition, or raise finance, but aren't ready to carry a full-time chief financial officer.",
-      "That's the gap MS Accountants fills. To corporate clients, we offer the assistance an in-house CFO would, grounded in over 45 years at the senior end of accounting and finance.",
+      "That's the gap MS Accountants fills for corporate clients in Sydney. From the North Strathfield office, we offer the assistance an in-house CFO would, grounded in over 45 years at the senior end of accounting and finance.",
+    ],
+    faqs: [
+      {
+        question: "What does business and CFO advisory include?",
+        answer:
+          "Outsourced CFO support, due diligence before an acquisition, financial statements and forecasts, and the accounting treatment of a transaction. Dr Sridaran reviews the work.",
+      },
+      {
+        question: "Does the firm lend money or promise that finance will be approved?",
+        answer:
+          "No. The firm prepares financial information and coordinates with established loans professionals and banking contacts when clients need finance. It does not lend, and it does not promise that a lender will approve finance.",
+      },
+      {
+        question: "Is this support available in Sydney?",
+        answer:
+          "Yes. The work is done from the firm's office in North Strathfield, Sydney.",
+      },
     ],
     helpHeading: "What we help with",
     help: [
@@ -340,7 +500,24 @@ export const services: Service[] = [
     tagline: "Your SMSF compliance work done properly.",
     intro: [
       "A self-managed super fund gives you control, and a set of obligations that have to be met precisely. Contributions, pensions, records, lodgements, and tax positions all have to stand up to scrutiny.",
-      "MS Accountants handles SMSF compliance to the standard you'd expect from a firm led by a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
+      "From its Sydney office in North Strathfield, MS Accountants handles SMSF compliance to the standard you'd expect from a firm led by a chartered accountant, lawyer, registered tax agent, and PhD in Australian tax law.",
+    ],
+    faqs: [
+      {
+        question: "Does SMSF work include investment advice?",
+        answer:
+          "No. The service covers the fund's accounting and compliance, including contributions, pensions, records, lodgements and tax positions. It does not recommend investments.",
+      },
+      {
+        question: "Where is the SMSF compliance work done?",
+        answer:
+          "At the firm's office in North Strathfield, Sydney: Suite 70, WOTSO WorkSpace, 5 George Street. You can also call 02 9739 4837.",
+      },
+      {
+        question: "Who reviews the SMSF file?",
+        answer:
+          "Dr Maheswaran Sridaran reviews every engagement. He is a chartered accountant, a lawyer and a registered tax agent, and he holds a PhD in Australian tax law.",
+      },
     ],
     answer: {
       question: "What SMSF compliance work does MS Accountants handle?",

@@ -22,24 +22,70 @@
  *   {url}#website       the site
  *   {url}#sridaran      the principal (Person)
  */
-import { site, services, type Service } from "./site";
+import { site, services, type Service, type ServiceFaq } from "./site";
 import type { ClientStory } from "./testimonials";
 
 export const ORGANIZATION_ID = `${site.url}/#organization`;
 export const WEBSITE_ID = `${site.url}/#website`;
 export const PRINCIPAL_ID = `${site.url}/#sridaran`;
+export const MACQUARIE_ID = `${site.url}/#macquarie-university`;
+export const UNSW_ID = `${site.url}/#unsw-sydney`;
+
+const GBP_SAME_AS =
+  /(?:google\.[^/\s]+\/maps|maps\.google\.|maps\.app\.goo\.gl|g\.page\/|business\.google\.|search\.google\.com\/local)/i;
+
+/**
+ * Keep https identity URLs only, drop duplicates, and keep any Google
+ * Business Profile or Maps listing off the graph until that listing is claimed.
+ */
+export function cleanSameAs(values: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const cleaned: string[] = [];
+  for (const value of values) {
+    const trimmed = value.trim();
+    if (!/^https:\/\//i.test(trimmed) || GBP_SAME_AS.test(trimmed)) continue;
+    let parsed: URL;
+    try {
+      parsed = new URL(trimmed);
+    } catch {
+      continue;
+    }
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    const path = parsed.pathname.replace(/\/+$/, "");
+    const key = `${host}${path}${parsed.search}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cleaned.push(`${parsed.protocol}//${parsed.host}${path}${parsed.search}`);
+  }
+  return cleaned;
+}
+
+function sameAsField(values: readonly string[]) {
+  const cleaned = cleanSameAs(values);
+  if (cleaned.length === 0) return {};
+  if (cleaned.length === 1) return { sameAs: cleaned[0] };
+  return { sameAs: cleaned };
+}
 
 const MACQUARIE = {
   "@type": "EducationalOrganization",
+  "@id": MACQUARIE_ID,
   name: "Macquarie University",
-  sameAs: "https://en.wikipedia.org/wiki/Macquarie_University",
+  ...sameAsField(["https://en.wikipedia.org/wiki/Macquarie_University"]),
 } as const;
 
 const UNSW = {
   "@type": "EducationalOrganization",
+  "@id": UNSW_ID,
   name: "UNSW Sydney",
-  sameAs: "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
+  ...sameAsField(["https://en.wikipedia.org/wiki/University_of_New_South_Wales"]),
 } as const;
+
+/** Verified firm profiles only. Empty until a claimed listing or official profile is confirmed. */
+const ORGANIZATION_SAME_AS = cleanSameAs([]);
+
+/** Verified principal profiles only. Empty until an official profile URL is confirmed. */
+const PRINCIPAL_SAME_AS = cleanSameAs([]);
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -60,26 +106,27 @@ export const principalSchema = {
   email: site.contact.email,
   telephone: site.contact.phoneE164,
   worksFor: { "@id": ORGANIZATION_ID },
-  alumniOf: [MACQUARIE, UNSW],
+  alumniOf: [{ "@id": MACQUARIE_ID }, { "@id": UNSW_ID }],
+  ...sameAsField(PRINCIPAL_SAME_AS),
   hasCredential: [
     {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "degree",
       name: "PhD in Australian tax law",
       educationalLevel: "Doctorate",
-      recognizedBy: MACQUARIE,
+      recognizedBy: { "@id": MACQUARIE_ID },
     },
     {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "degree",
       name: "Bachelor of Laws (LLB)",
-      recognizedBy: MACQUARIE,
+      recognizedBy: { "@id": MACQUARIE_ID },
     },
     {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "degree",
       name: "Master of Taxation",
-      recognizedBy: UNSW,
+      recognizedBy: { "@id": UNSW_ID },
     },
     {
       "@type": "EducationalOccupationalCredential",
@@ -131,9 +178,17 @@ export const organizationSchema = {
       areaServed: "AU",
       availableLanguage: "en-AU",
     },
+    {
+      "@type": "ContactPoint",
+      contactType: "mobile",
+      telephone: site.contact.mobileE164,
+      areaServed: "AU",
+      availableLanguage: "en-AU",
+    },
   ],
   founder: { "@id": PRINCIPAL_ID },
   employee: { "@id": PRINCIPAL_ID },
+  ...sameAsField(ORGANIZATION_SAME_AS),
   knowsAbout: principalSchema.knowsAbout,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -161,12 +216,36 @@ export const websiteSchema = {
 /** Emitted once, in the root layout. Every other page references it by @id. */
 export const rootGraph = {
   "@context": "https://schema.org",
-  "@graph": [organizationSchema, websiteSchema, principalSchema],
+  "@graph": [organizationSchema, websiteSchema, principalSchema, MACQUARIE, UNSW],
 };
 
-/** Per-service graph: the Service itself plus its place in the hierarchy. */
+/**
+ * Question and answer text already rendered on the service page, in the
+ * same order: the answer block, then topic headings, then the FAQ list.
+ * FAQPage schema is built only from this list.
+ */
+export function visibleServiceFaqs(service: Service): { question: string; answer: string }[] {
+  const items: { question: string; answer: string }[] = [];
+  if (service.answer) {
+    items.push({ question: service.answer.question, answer: service.answer.body });
+  }
+  for (const topic of service.topics ?? []) {
+    items.push({ question: topic.heading, answer: topic.paragraphs.join(" ") });
+  }
+  for (const faq of service.faqs ?? []) {
+    items.push({ question: faq.question, answer: faq.answer });
+  }
+  return items;
+}
+
+/**
+ * Per-service graph: the Service itself plus its place in the hierarchy.
+ * FAQPage is added only when the page shows those questions, and the text
+ * is copied from the same fields the page renders.
+ */
 export function serviceGraph(service: Service) {
   const url = `${site.url}/services/${service.slug}`;
+  const faqs = visibleServiceFaqs(service);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -179,9 +258,11 @@ export function serviceGraph(service: Service) {
         serviceType: service.navTitle,
         provider: { "@id": ORGANIZATION_ID },
         areaServed: organizationSchema.areaServed,
+        ...(service.image ? { image: `${site.url}${service.image}` } : {}),
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: site.url },
           {
@@ -193,13 +274,90 @@ export function serviceGraph(service: Service) {
           { "@type": "ListItem", position: 3, name: service.title, item: url },
         ],
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage" as const,
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question" as const,
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer" as const,
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }
 
 /**
- * The one published guide. Author is the principal. Publisher is the firm.
- * dateModified is included only when a real modification date is supplied.
+ * FAQPage markup copied from the questions already rendered on the page.
+ * The homepage uses the site origin. Other pages use their canonical path.
+ */
+export function faqPageGraph(path: "" | "/services", faqs: readonly ServiceFaq[]) {
+  const url = path === "" ? site.url : `${site.url}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage" as const,
+        "@id": `${url}#faq`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question" as const,
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer" as const,
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+/** Services index: hierarchy plus the five Service entities already listed on the page. */
+export function servicesIndexGraph() {
+  const url = `${site.url}/services`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: url },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        numberOfItems: services.length,
+        itemListElement: services.map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Service",
+            "@id": `${site.url}/services/${service.slug}#service`,
+            name: service.title,
+            url: `${site.url}/services/${service.slug}`,
+            provider: { "@id": ORGANIZATION_ID },
+          },
+        })),
+      },
+    ],
+  };
+}
+
+/**
+ * The one published guide. BlogPosting is the Article type for this post,
+ * so a second Article entity is not added. The author is the firm, matching
+ * the visible byline. dateModified is included only when a real modification
+ * date is supplied.
  */
 export function blogPostingGraph(article: {
   headline: string;
@@ -221,9 +379,9 @@ export function blogPostingGraph(article: {
       "@id": pageUrl,
     },
     author: {
-      "@type": "Person" as const,
-      "@id": PRINCIPAL_ID,
-      name: "Dr Maheswaran Sridaran",
+      "@type": "Organization" as const,
+      "@id": ORGANIZATION_ID,
+      name: site.name,
     },
     publisher: {
       "@type": "Organization" as const,

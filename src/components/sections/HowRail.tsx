@@ -7,7 +7,7 @@ import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { howItWorksSteps } from "@/lib/site";
 
 /**
- * Act VI — How. Three steps on one hairline rail; a ten-second read.
+ * Act VI: How. Three steps on one hairline rail; a ten-second read.
  * The homepage-compressed sibling of HowItWorks (which inner pages keep).
  * Step copy is the shared `howItWorksSteps` export (single source of truth).
  */
@@ -23,11 +23,13 @@ export function HowRail() {
             className="mt-7 max-w-[22ch] font-serif text-4xl leading-[1.06] sm:text-5xl"
             emClassName="text-brand-red"
             segments={[
-              { text: "One" },
-              { text: "director.", em: true },
-              { text: "On your file, start to finish." },
+              { text: "How does an engagement" },
+              { text: "work?", em: true },
             ]}
           />
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+            One director. On your file, start to finish.
+          </p>
         </Reveal>
 
         <Stagger className="mt-14 grid gap-10 border-t border-[var(--hairline)] pt-10 sm:grid-cols-3">

@@ -10,10 +10,12 @@ import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { PageHero } from "@/components/sections/PageHero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { PublishedThinking } from "@/components/sections/PublishedThinking";
+import { TaxGuides } from "@/components/sections/TaxGuides";
 import { TeamRoster } from "@/components/sections/TeamRoster";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ClientVoicesBand } from "@/components/proof/ClientVoicesBand";
 import { directorProfile } from "@/lib/site";
+import { FirmAnswer } from "@/components/sections/FirmAnswer";
 
 export const metadata: Metadata = withPageSocial({
   title: "About Dr Maheswaran Sridaran",
@@ -33,6 +35,7 @@ export default function AboutPage() {
           { text: "run a small firm.", em: true },
         ]}
         lede={directorProfile.aboutCredential}
+        answer={<FirmAnswer className="text-base leading-relaxed text-[var(--muted)]" />}
       />
 
       {/* Origin story */}
@@ -120,6 +123,7 @@ export default function AboutPage() {
 
       <HowItWorks scheme="espresso-deep" />
       <PublishedThinking scheme="cream" />
+      <TaxGuides scheme="paper" />
       <FinalCTA />
     </>
   );
