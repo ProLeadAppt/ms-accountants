@@ -10,6 +10,7 @@ import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { PageHero } from "@/components/sections/PageHero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { PublishedThinking } from "@/components/sections/PublishedThinking";
+import { TaxGuides } from "@/components/sections/TaxGuides";
 import { TeamRoster } from "@/components/sections/TeamRoster";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ClientVoicesBand } from "@/components/proof/ClientVoicesBand";
@@ -122,6 +123,7 @@ export default function AboutPage() {
 
       <HowItWorks scheme="espresso-deep" />
       <PublishedThinking scheme="cream" />
+      <TaxGuides scheme="paper" />
       <FinalCTA />
     </>
   );

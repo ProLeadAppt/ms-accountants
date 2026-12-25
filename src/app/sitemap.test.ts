@@ -6,8 +6,8 @@ afterEach(() => {
 });
 
 const LASTMOD_BY_URL = {
-  "https://www.msaccountants.com.au": "2026-12-20",
-  "https://www.msaccountants.com.au/about": "2026-12-14",
+  "https://www.msaccountants.com.au": "2026-12-25",
+  "https://www.msaccountants.com.au/about": "2026-12-25",
   "https://www.msaccountants.com.au/services": "2026-12-20",
   "https://www.msaccountants.com.au/client-stories": "2026-12-20",
   "https://www.msaccountants.com.au/contact": "2026-12-14",

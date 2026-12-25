@@ -8,11 +8,12 @@ import { ProofAct } from "@/components/sections/ProofAct";
 import { HowRail } from "@/components/sections/HowRail";
 import { ConversationAct } from "@/components/sections/ConversationAct";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { TaxGuides } from "@/components/sections/TaxGuides";
 import { homeFaqs } from "@/lib/site";
 import { faqPageGraph } from "@/lib/schema";
 
-// Seven acts: hook → thesis → the work → the people → proof → how → act.
-// Scheme rhythm: dark → cream → paper → cream → dark → paper → red.
+// Seven acts: hook, thesis, the work, the people, proof, how, act.
+// Scheme rhythm: dark, cream, paper, cream, dark, paper, cream, red.
 export default function HomePage() {
   return (
     <>
@@ -36,6 +37,7 @@ export default function HomePage() {
         faqs={homeFaqs}
         scheme="paper"
       />
+      <TaxGuides scheme="cream" />
       <ConversationAct />
     </>
   );
