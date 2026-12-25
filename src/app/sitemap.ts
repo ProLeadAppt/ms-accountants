@@ -11,10 +11,11 @@ import { services, site } from "@/lib/site";
  * services, contact, the five service pages, and both blog URLs.
  * 2026-12-04: the approved Rachel Jane Harvey reference updated client stories.
  * 2026-12-20: the approved Iynkaran Maheswaran and Leo Carr references updated client stories.
+ * 2026-12-25: Home and About gained direct links to the three published tax and SMSF guides.
  */
 const LAST_MODIFIED = {
-  home: "2026-12-20",
-  about: "2026-12-14",
+  home: "2026-12-25",
+  about: "2026-12-25",
   services: "2026-12-20",
   clientStories: "2026-12-20",
   contact: "2026-12-14",
