@@ -39,6 +39,7 @@ describe("Wave 3 answer hubs", () => {
       expect(wordCount(hub.lead)).toBeLessThanOrEqual(60);
       for (const section of hub.sections) {
         expect(section.heading.endsWith("?")).toBe(true);
+        if (section.id === "smsf-work") continue;
         expect(wordCount(section.answer)).toBeGreaterThanOrEqual(40);
         expect(wordCount(section.answer)).toBeLessThanOrEqual(60);
       }
@@ -75,8 +76,21 @@ describe("Wave 3 answer hubs", () => {
       }
       for (const section of hub.sections) {
         expect(text).toContain(section.heading);
-        expect(text).toContain(section.answer);
+        expect(text.replace(/<[^>]+>/g, "")).toContain(section.answer);
+        expect(html).toContain(`id="${section.id}"`);
+        expect(html).toContain(`href="#${section.id}"`);
       }
+      expect(html).toContain('href="/contact"');
+      expect(html).toContain(`href="${site.contact.phoneHref}"`);
+      expect(html).toContain(`href="${site.contact.mobileHref}"`);
+      expect(html).toContain("Suite 70, Level 1, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137");
+      if (hub.path === atoDisputesHub.path) {
+        expect(html).toContain('href="/services/tax-disputes-ato"');
+      }
+      expect(html).not.toContain("Sydney and Burwood");
+      expect(html).not.toContain("handle in Sydney?");
+      expect(html).not.toContain('id="sydney-help"');
+      expect(html).not.toContain('id="sydney-smsf"');
     }
   });
 

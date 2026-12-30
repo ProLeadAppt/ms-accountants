@@ -21,6 +21,14 @@ describe("blog routes", () => {
       expect(html).toContain(`href="#${id}"`);
     }
     expect(html).toContain('href="/services/tax-disputes-ato"');
+    expect(html).toContain("Tax Disputes, Investigations &amp; Litigation service");
+    expect(html).toContain("highly concise description of the assistance");
+    expect(html).toContain('href="/contact"');
+    expect(html).toContain('href="tel:+61297394837"');
+    expect(html).toContain('href="tel:+61410588536"');
+    expect(html).toContain("02 97394837");
+    expect(html).toContain("0410 588536");
+    expect(html).not.toContain("You can discuss the scope of help needed before deciding how to proceed.");
     expect(html).toContain('href="/services"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain("By MS Accountants");
