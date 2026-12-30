@@ -119,12 +119,12 @@ export const atoDisputesHub: AnswerHub = {
       ],
     },
     {
-      id: "sydney-help",
-      heading: "Where can Sydney and Burwood clients get help with an ATO dispute?",
+      id: "dispute-help",
+      heading: "Where can clients (based anywhere in Australia or based overseas) get help with an ATO dispute?",
       answer:
-        "MS Accountants works from Suite 70, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137. Clients in Sydney, including nearby Burwood, can call 02 9739 4837. The firm can help read the notice, organise records and prepare an objection. It does not promise that an objection or review will change the ATO decision.",
+        "MS Accountants work from Suite 70, Level 1, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137. They serve clients based anywhere in Australia (and clients based overseas) who can transmit an e-mail to them through the “Contact” tab of this website, or phone them at 02 97394837 or at 0410 588536 (which is Dr Sridaran’s mobile phone number).",
       paragraphs: [
-        "The Tax Disputes, Investigations and Litigation service covers audits, objections, appeals and tax litigation. Dr Maheswaran Sridaran is a chartered accountant and a lawyer. He reviews the work. Any discussion of a live matter depends on the documents, the dates and the applicable law.",
+        "MS Accountants' Tax Disputes, Investigations & Litigation service includes a highly concise description of the assistance that MS Accountants could provide their clients with tax-authority audits and disputed assessments, assistance which they have extensive experience and expertise in providing.",
       ],
     },
   ],
@@ -172,7 +172,7 @@ export const atoDisputesHub: AnswerHub = {
     },
     {
       question: "Where is the MS Accountants office?",
-      answer: `The office is ${site.contact.officeAddress}. Call ${site.contact.phone}.`,
+      answer: "The office is Suite 70, Level 1, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137. Call 02 9739 4837.",
     },
   ],
   sources: [
@@ -274,12 +274,12 @@ export const smsfHub: AnswerHub = {
       ],
     },
     {
-      id: "sydney-smsf",
-      heading: "What SMSF work does MS Accountants handle in Sydney?",
+      id: "smsf-work",
+      heading: "What SMSF work does MS Accountants handle?",
       answer:
-        "From Suite 70 in North Strathfield, MS Accountants helps with SMSF accounting and compliance, including contributions, pensions, records, lodgements and tax positions. The service does not recommend investments. Clients in Sydney, including nearby Burwood, can call 02 9739 4837. Outcomes depend on the fund's records and the applicable law.",
+        "From Suite 70, Level 1, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137, MS Accountants assist with SMSF setup, accounting and compliance, including contributions, pensions, records, lodgements and tax planning. The assistance provided by MS Accountants does not include recommendations on investments to be made by the SMSF, or the audit of the annual financial report of the SMSF, but MS Accountants can recommend to the SMSF investment advisors and auditors with whom MS Accountants have had longstanding working relationships.",
       paragraphs: [
-        `The office is ${site.contact.officeAddress}. Dr Maheswaran Sridaran reviews every engagement. This hub does not promise a complying-fund result, a tax outcome, or that an audit will be unqualified.`,
+        "MS Accountants serve clients based anywhere in Australia (and clients based overseas) who can transmit an e-mail to them through the “Contact” tab of this website, or phone them at 02 97394837 or at 0410 588536 (which is Dr Sridaran’s mobile phone number).",
       ],
     },
   ],
@@ -322,7 +322,7 @@ export const smsfHub: AnswerHub = {
     },
     {
       question: "Where is the MS Accountants office?",
-      answer: `The office is ${site.contact.officeAddress}. Call ${site.contact.phone}.`,
+      answer: "The office is Suite 70, Level 1, WOTSO WorkSpace, 5 George Street, North Strathfield NSW 2137. Call 02 9739 4837.",
     },
   ],
   sources: [

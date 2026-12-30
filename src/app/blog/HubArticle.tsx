@@ -1,8 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { site } from "@/lib/site";
 import type { AnswerHub } from "./hubs";
 import styles from "./blog.module.css";
+
+const LINKED_COPY = /(Tax Disputes, Investigations & Litigation service|\bContact\b|02 97394837|0410 588536)/g;
+
+function ArticleCopy({ text }: { text: string }) {
+  return text.split(LINKED_COPY).map((part, index) => {
+    if (part === "Tax Disputes, Investigations & Litigation service") {
+      return <Link key={`${part}-${index}`} href="/services/tax-disputes-ato">{part}</Link>;
+    }
+    if (part === "Contact") {
+      return <Link key={`${part}-${index}`} href="/contact">{part}</Link>;
+    }
+    if (part === "02 97394837") {
+      return <a key={`${part}-${index}`} href={site.contact.phoneHref}>{part}</a>;
+    }
+    if (part === "0410 588536") {
+      return <a key={`${part}-${index}`} href={site.contact.mobileHref}>{part}</a>;
+    }
+    return part;
+  });
+}
 
 export function HubArticle({ hub }: { hub: AnswerHub }) {
   const contents = [
@@ -84,9 +105,9 @@ export function HubArticle({ hub }: { hub: AnswerHub }) {
               {hub.sections.map((section) => (
                 <section key={section.id}>
                   <h2 id={section.id}>{section.heading}</h2>
-                  <p>{section.answer}</p>
+                  <p><ArticleCopy text={section.answer} /></p>
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph}><ArticleCopy text={paragraph} /></p>
                   ))}
                 </section>
               ))}
