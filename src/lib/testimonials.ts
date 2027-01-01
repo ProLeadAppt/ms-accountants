@@ -42,7 +42,7 @@ export const storyChapters: Array<{
     title: "Proof matters most when the answer is not obvious.",
     lede:
       "ATO reviews, complex tax positions, and decisions where technical judgement had to produce a defensible result.",
-    storyIds: ["bianca-fletcher", "priyantha-cooray", "qing-ouyang", "dinah-eldridge", "ken-su", "subramaniam-nirmalananda", "p-rogers"],
+    storyIds: ["bianca-fletcher", "priyantha-cooray", "qing-ouyang", "dinah-eldridge", "ken-su", "subramaniam-nirmalananda", "p-rogers", "leo-carr"],
   },
   {
     id: "long-view",
@@ -61,6 +61,7 @@ export const storyChapters: Array<{
       "shanthini-tambimuttu",
       "poomahal-kumar",
       "vallipuram-satyendra",
+      "iynkaran-maheswaran",
     ],
   },
   {
@@ -95,7 +96,7 @@ export const storyChapters: Array<{
     title: "Attention to the person behind the advice.",
     lede:
       "These references describe ongoing personal accounting services and clear advice informed by individual circumstances.",
-    storyIds: ["jayne-hyde", "prashanthan-ranjan", "leonard-david-pauling"],
+    storyIds: ["jayne-hyde", "prashanthan-ranjan", "leonard-david-pauling", "rachel-jane-harvey"],
   },
 ];
 

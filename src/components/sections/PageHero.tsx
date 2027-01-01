@@ -9,11 +9,13 @@ type Props = {
   /** Draw the underline under the held-back em phrase (about page hero). */
   underline?: boolean;
   lede?: React.ReactNode;
+  /** Plain who, what, where and contact facts. Does not replace the lede. */
+  answer?: React.ReactNode;
   children?: React.ReactNode;
 };
 
 /** Compact inner-page hero. Espresso scheme, clears the fixed header. */
-export function PageHero({ eyebrow, titleSegments, underline, lede, children }: Props) {
+export function PageHero({ eyebrow, titleSegments, underline, lede, answer, children }: Props) {
   return (
     <section className="scheme-espresso relative overflow-hidden pt-40 pb-20 lg:pt-48 lg:pb-28">
       {/* Warm radial wash to echo the homepage hero, no imagery. */}
@@ -39,6 +41,7 @@ export function PageHero({ eyebrow, titleSegments, underline, lede, children }: 
               {lede}
             </p>
           )}
+          {answer ? <div className="mt-6 max-w-3xl">{answer}</div> : null}
           {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
         </Reveal>
       </Container>

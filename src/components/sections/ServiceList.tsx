@@ -16,14 +16,17 @@ export function ServiceList() {
             <EyebrowTag>Services</EyebrowTag>
             <SplitHeadline
               as="h2"
-              className="mt-6 max-w-[16ch] font-serif text-4xl leading-[1.05] sm:text-5xl"
+              className="mt-6 max-w-[18ch] font-serif text-4xl leading-[1.05] sm:text-5xl"
               emClassName="text-brand-red"
               segments={[
-                { text: "Five disciplines, one" },
-                { text: "director", em: true },
-                { text: "on every file." },
+                { text: "What services does" },
+                { text: "MS Accountants", em: true },
+                { text: "offer?" },
               ]}
             />
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+              Five disciplines, one director on every file.
+            </p>
           </div>
           <Button href="/services" variant="secondary" className="shrink-0">
             Explore all services

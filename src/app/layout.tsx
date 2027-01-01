@@ -11,6 +11,7 @@ import { ScrollReset } from "@/components/motion/ScrollReset";
 import { Preloader } from "@/components/motion/Preloader";
 import { HERO_STILL } from "@/lib/heroAsset";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { AhrefsAnalytics } from "@/components/analytics/AhrefsAnalytics";
 import { ConversionTracking } from "@/components/analytics/ConversionTracking";
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -62,6 +63,7 @@ export default function RootLayout({
           }}
         />
         <GoogleAnalytics />
+        <AhrefsAnalytics />
         <ConversionTracking />
         <script
           type="application/ld+json"

@@ -33,6 +33,7 @@ export function Footer() {
             <p className="eyebrow mb-5">Contact</p>
             <ul className="space-y-3 text-base text-[var(--muted)]">
               <li>
+                <span className="mb-1 block font-mono text-[0.62rem] uppercase tracking-[0.16em]">Phone</span>
                 <a
                   href={site.contact.phoneHref}
                   className="link-underline"
@@ -44,6 +45,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <span className="mb-1 block font-mono text-[0.62rem] uppercase tracking-[0.16em]">Mobile (second contact)</span>
                 <a
                   href={site.contact.mobileHref}
                   className="link-underline"

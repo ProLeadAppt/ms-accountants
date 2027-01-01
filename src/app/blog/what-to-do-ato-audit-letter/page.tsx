@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { site } from "@/lib/site";
-import { guide, sections, sources, articleGraph } from "../guide";
+import { guide, sections, sources, articleGraph, commonQuestions } from "../guide";
 import styles from "../blog.module.css";
 
 export const metadata: Metadata = withPageSocial({
@@ -43,6 +43,7 @@ export default function AtoLetterArticle() {
                 <ol>{sections.map(({id,label}) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
               </nav>
               <Link href="/blog" className={styles.backLink}>← All guides</Link>
+              <Link href="/services" className={styles.backLink}>All services</Link>
             </aside>
             <article className={styles.article}>
               <div className={styles.answer} aria-labelledby="first-answer">
@@ -90,19 +91,17 @@ export default function AtoLetterArticle() {
 <p>Consider getting help early if the request covers several entities or years, involves a disputed interpretation, raises possible penalties, refers to deliberate conduct, or asks for records you do not understand. A close deadline is another reason to act promptly.</p>
 <p>Before the first conversation, prepare a short summary: what arrived, when the response is due, which periods are involved and what concerns you. Ask how documents should be shared securely before sending the full file.</p>
 <p>Agree who will review the records, who will communicate with the ATO and how you will approve the response. Some notices require action or confirmation from the person to whom they are addressed, even where an adviser helps. An adviser should check that against the actual notice.</p>
-<p>MS Accountants&#x27; <Link href="/services/tax-disputes-ato">Tax Disputes, Investigations &amp; Litigation service</Link> includes assistance with tax-authority audits and disputed assessments. You can discuss the scope of help needed before deciding how to proceed.</p>
+<p>MS Accountants&#x27; <Link href="/services/tax-disputes-ato">Tax Disputes, Investigations &amp; Litigation service</Link> includes a highly concise description of the assistance that MS Accountants could provide their clients with tax-authority audits and disputed assessments, assistance which they have extensive experience and expertise in providing. You should please transmit an e-mail to MS Accountants through the “<Link href="/contact">Contact</Link>” tab of this website, or phone them at <a href={site.contact.phoneHref}>02 97394837</a> or at <a href={site.contact.mobileHref}>0410 588536</a> (which is Dr Sridaran’s mobile phone number).</p>
 <h2 id="disagree-with-ato">6. What if you disagree with the ATO&#x27;s position?</h2>
 <p>Identify the point of disagreement and the records that support your position. Ask which response or review process applies to the document you have received. An information request, proposed position and issued assessment should not be treated as interchangeable.</p>
 <p>Formal objections have requirements and time limits. These vary with the decision and circumstances; there is no single deadline that should be assumed from a general article. The ATO&#x27;s <a href="https://www.ato.gov.au/law/view/document?DocID=TXR/TR20115/NAT/ATO/00001">income-tax objection guidance</a> sets out how those requirements work. Have the current rules and your own notice checked before relying on a date.</p>
 <h2 id="common-questions">Common questions</h2>
-<h3>Does an ATO letter mean I have done something wrong?</h3>
-<p>Read what the letter actually says. A request for information asks for material to examine an issue; it should not be treated as a final conclusion about your position. If an assessment or decision has already been issued, review that document and its next steps separately.</p>
-<h3 id="response-deadline">How long do I have to respond?</h3>
-<p>Check the date in the letter or notice and confirm any uncertainty promptly. The relevant period depends on the request or decision. Do not assume a general online example gives you the right deadline.</p>
-<h3>Can my accountant respond for me?</h3>
-<p>An appropriately authorised adviser may help organise records and communicate with the ATO. Confirm the scope of that authority and whether anything still needs your own response, approval or attendance.</p>
-<h3>What should I bring to the first meeting?</h3>
-<p>The complete letter, its attachments, the response date, earlier correspondence and a short outline of the issue are a useful start. Ask for a secure way to provide the supporting records.</p>
+{commonQuestions.map((item) => (
+  <div key={item.question}>
+    <h3 id={"id" in item ? item.id : undefined}>{item.question}</h3>
+    <p>{item.answer}</p>
+  </div>
+))}
 <h2 id="next-step">Need help understanding the next step?</h2>
 <p>If you have received ATO correspondence and would like help reviewing what it requires, <Link href="/contact">book a conversation with MS Accountants</Link>. Start with the type of request and the response date. The team can explain the next step for sharing your documents.</p>
 <p>General information only. Tax and legal outcomes depend on the facts, the applicable law and the documents involved. Obtain advice for your circumstances before acting.</p>

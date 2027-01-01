@@ -84,14 +84,21 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button
+        <div className="hidden items-center gap-4 lg:flex">
+          <a
             href={site.contact.mobileHref}
+            className="link-underline hidden text-sm font-medium xl:inline"
+            aria-label={`Mobile, second contact, ${site.contact.mobile}`}
+          >
+            Mobile {site.contact.mobile}
+          </a>
+          <Button
+            href={site.contact.phoneHref}
             variant={scrolled ? "primary" : "secondary"}
             arrow={false}
             className="px-5 py-3 text-base"
           >
-            Call {site.contact.mobile}
+            Call {site.contact.phone}
           </Button>
         </div>
 
@@ -133,13 +140,21 @@ export function Header() {
               );
             })}
             <Button
-              href={site.contact.mobileHref}
+              href={site.contact.phoneHref}
               arrow={false}
               className="mt-6 self-start"
               onClick={() => setOpen(false)}
             >
-              Call {site.contact.mobile}
+              Call {site.contact.phone}
             </Button>
+            <a
+              href={site.contact.mobileHref}
+              onClick={() => setOpen(false)}
+              className="font-sans text-lg"
+              aria-label={`Mobile, second contact, ${site.contact.mobile}`}
+            >
+              Mobile {site.contact.mobile}
+            </a>
           </nav>
         </div>
       )}

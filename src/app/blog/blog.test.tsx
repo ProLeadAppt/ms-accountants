@@ -8,6 +8,8 @@ describe("blog routes", () => {
     expect(blogMetadata.alternates?.canonical).toBe("/blog");
     const html = renderToStaticMarkup(<BlogPage />);
     expect(html).toContain('href="/blog/what-to-do-ato-audit-letter"');
+    expect(html).toContain('href="/blog/ato-tax-disputes-and-objections"');
+    expect(html).toContain('href="/blog/smsf-setup-compliance-and-audit"');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
   });
 
@@ -19,6 +21,15 @@ describe("blog routes", () => {
       expect(html).toContain(`href="#${id}"`);
     }
     expect(html).toContain('href="/services/tax-disputes-ato"');
+    expect(html).toContain("Tax Disputes, Investigations &amp; Litigation service");
+    expect(html).toContain("highly concise description of the assistance");
+    expect(html).toContain('href="/contact"');
+    expect(html).toContain('href="tel:+61297394837"');
+    expect(html).toContain('href="tel:+61410588536"');
+    expect(html).toContain("02 97394837");
+    expect(html).toContain("0410 588536");
+    expect(html).not.toContain("You can discuss the scope of help needed before deciding how to proceed.");
+    expect(html).toContain('href="/services"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain("By MS Accountants");
     expect(html).toContain("General information only.");
@@ -30,23 +41,36 @@ describe("blog routes", () => {
     expect(graph["@graph"][0]).toMatchObject({
       "@type": "BlogPosting",
       headline: "What should you do if you receive an ATO audit letter?",
-      author: { "@type": "Person", "@id": "https://www.msaccountants.com.au/#sridaran", name: "Dr Maheswaran Sridaran" },
+      author: { "@type": "Organization", "@id": "https://www.msaccountants.com.au/#organization", name: "MS Accountants" },
       publisher: {
         "@type": "Organization",
         name: "MS Accountants",
         logo: { "@type": "ImageObject", url: "https://www.msaccountants.com.au/ms-accountants-logo.png" },
       },
       datePublished: "2026-10-12",
+      dateModified: "2026-12-31",
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter",
       },
     });
-    expect(graph["@graph"][0]).not.toHaveProperty("dateModified");
+    expect(graph["@graph"][0]).toHaveProperty("dateModified", "2026-12-31");
     expect(graph["@graph"][0].citation).toHaveLength(4);
     expect(graph["@graph"][1]).toMatchObject({ "@type": "BreadcrumbList" });
     expect(graph["@graph"][1].itemListElement.map(({ name }: { name: string }) => name)).toEqual(["Home", "Blog", "ATO correspondence"]);
-    expect(html).not.toContain('"@type":"FAQPage"');
+    expect(graph["@graph"][0]["@type"]).toBe("BlogPosting");
+    const faq = graph["@graph"].find((node: { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }) => node["@type"] === "FAQPage");
+    if (!faq?.mainEntity) throw new Error("FAQ schema missing");
+    expect(faq.mainEntity.map((item: { name: string; acceptedAnswer: { text: string } }) => item.name)).toEqual([
+      "Does an ATO letter mean I have done something wrong?",
+      "How long do I have to respond?",
+      "Can my accountant respond for me?",
+      "What should I bring to the first meeting?",
+    ]);
+    for (const item of faq.mainEntity) {
+      expect(html).toContain(item.name);
+      expect(html).toContain(item.acceptedAnswer.text);
+    }
   });
 
   it("uses the article canonical, business author and approved release date", () => {
