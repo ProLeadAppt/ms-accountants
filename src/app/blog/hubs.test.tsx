@@ -68,6 +68,10 @@ describe("Wave 3 answer hubs", () => {
         "BreadcrumbList",
         "FAQPage",
       ]);
+      expect(graph["@graph"][0]).toMatchObject({
+        datePublished: hub.published,
+        dateModified: "2026-12-31",
+      });
       const faq = graph["@graph"].find((node: { "@type": string }) => node["@type"] === "FAQPage");
       expect(faq.mainEntity.map((item: { name: string }) => item.name)).toEqual(hub.faqs.map((item) => item.question));
       for (const item of hub.faqs) {

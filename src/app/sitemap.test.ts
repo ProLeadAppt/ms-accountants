@@ -16,10 +16,10 @@ const LASTMOD_BY_URL = {
   "https://www.msaccountants.com.au/services/tax-compliance-returns": "2026-12-14",
   "https://www.msaccountants.com.au/services/business-cfo-advisory": "2026-12-14",
   "https://www.msaccountants.com.au/services/self-managed-super": "2026-12-14",
-  "https://www.msaccountants.com.au/blog": "2026-12-20",
-  "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter": "2026-12-14",
-  "https://www.msaccountants.com.au/blog/ato-tax-disputes-and-objections": "2026-12-20",
-  "https://www.msaccountants.com.au/blog/smsf-setup-compliance-and-audit": "2026-12-20",
+  "https://www.msaccountants.com.au/blog": "2026-12-31",
+  "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter": "2026-12-31",
+  "https://www.msaccountants.com.au/blog/ato-tax-disputes-and-objections": "2026-12-31",
+  "https://www.msaccountants.com.au/blog/smsf-setup-compliance-and-audit": "2026-12-31",
 } as const;
 
 describe("sitemap", () => {

@@ -48,12 +48,13 @@ describe("blog routes", () => {
         logo: { "@type": "ImageObject", url: "https://www.msaccountants.com.au/ms-accountants-logo.png" },
       },
       datePublished: "2026-10-12",
+      dateModified: "2026-12-31",
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": "https://www.msaccountants.com.au/blog/what-to-do-ato-audit-letter",
       },
     });
-    expect(graph["@graph"][0]).not.toHaveProperty("dateModified");
+    expect(graph["@graph"][0]).toHaveProperty("dateModified", "2026-12-31");
     expect(graph["@graph"][0].citation).toHaveLength(4);
     expect(graph["@graph"][1]).toMatchObject({ "@type": "BreadcrumbList" });
     expect(graph["@graph"][1].itemListElement.map(({ name }: { name: string }) => name)).toEqual(["Home", "Blog", "ATO correspondence"]);
