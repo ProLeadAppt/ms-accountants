@@ -32,6 +32,7 @@ export type AnswerHub = {
   kicker: string;
   breadcrumb: string;
   published: string;
+  modified: string;
   author: string;
   readingMinutes: number;
   image: string;
@@ -53,6 +54,7 @@ export const atoDisputesHub: AnswerHub = {
   kicker: "Tax disputes / Answer hub",
   breadcrumb: "ATO disputes and objections",
   published: "2026-12-20",
+  modified: "2026-12-31",
   author: "MS Accountants",
   readingMinutes: 9,
   image: "/generated/tax-disputes-1.jpg",
@@ -210,6 +212,7 @@ export const smsfHub: AnswerHub = {
   kicker: "Self-managed super / Answer hub",
   breadcrumb: "SMSF setup, compliance and audit",
   published: "2026-12-20",
+  modified: "2026-12-31",
   author: "MS Accountants",
   readingMinutes: 9,
   image: "/generated/smsf-2.jpg",
@@ -386,6 +389,7 @@ export function hubGraph(hub: AnswerHub) {
           name: site.name,
         },
         datePublished: hub.published,
+        dateModified: hub.modified,
         image: `${site.url}${hub.image}`,
         inLanguage: "en-AU",
         citation: hub.sources.map((source) => source.href),

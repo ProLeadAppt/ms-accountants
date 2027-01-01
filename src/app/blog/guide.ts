@@ -5,6 +5,7 @@ export const guide = {
   title: "What should you do if you receive an ATO audit letter?",
   path: "/blog/what-to-do-ato-audit-letter",
   published: "2026-10-12",
+  modified: "2026-12-31",
   author: "MS Accountants",
   readingMinutes: 6, // 1,104 words, estimated at 200 words per minute.
   summary: "Check the contact, understand the request and organise your records before responding.",
@@ -60,6 +61,7 @@ export const articleGraph = {
       headline: guide.title,
       path: guide.path,
       datePublished: guide.published,
+      dateModified: guide.modified,
       description: guide.summary,
       imagePath: guide.image,
       citations: sources.map(({ href }) => href),

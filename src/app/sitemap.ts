@@ -12,6 +12,7 @@ import { services, site } from "@/lib/site";
  * 2026-12-04: the approved Rachel Jane Harvey reference updated client stories.
  * 2026-12-20: the approved Iynkaran Maheswaran and Leo Carr references updated client stories.
  * 2026-12-25: Home and About gained direct links to the three published tax and SMSF guides.
+ * 2026-12-31: approved client wording updated the three published tax and SMSF guides.
  */
 const LAST_MODIFIED = {
   home: "2026-12-25",
@@ -20,9 +21,9 @@ const LAST_MODIFIED = {
   clientStories: "2026-12-20",
   contact: "2026-12-14",
   service: "2026-12-14",
-  blog: "2026-12-20",
-  article: "2026-12-14",
-  hub: "2026-12-20",
+  blog: "2026-12-31",
+  article: "2026-12-31",
+  hub: "2026-12-31",
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
